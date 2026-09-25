@@ -128,7 +128,10 @@ export class UIBuilderService {
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Heebo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: ${props.isHebrew ? "'Heebo'" : "'Plus Jakarta Sans'"}, sans-serif; }
+    * { box-sizing: border-box; }
+    body { font-family: ${props.isHebrew ? "'Heebo', system-ui, sans-serif" : "'Plus Jakarta Sans', system-ui, sans-serif"}; margin: 0; padding: 0; }
+    svg { display: inline-block; vertical-align: middle; max-width: 100%; }
+    img { max-width: 100%; height: auto; }
     .animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
   </style>
 </head>
@@ -153,7 +156,7 @@ export class UIBuilderService {
 
       <div class="flex items-center gap-4">
         <div class="hidden sm:flex items-center text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
-          <svg class="w-4 h-4 mr-1 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+          <svg width="16" height="16" style="width: 16px; height: 16px; min-width: 16px;" class="w-4 h-4 mr-1 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
           ${props.isHebrew ? 'רכישה מאובטחת SSL 256-bit' : '256-Bit SSL Encrypted'}
         </div>
         <a href="#buy" class="${primaryBtnColor} text-white font-bold text-sm px-4 py-2 rounded-xl transition duration-200 shadow-md">
@@ -217,7 +220,7 @@ export class UIBuilderService {
               .map(
                 (hook: string) => `
               <li class="flex items-start gap-2.5 text-sm text-slate-700 font-medium">
-                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                <svg width="20" height="20" style="width: 20px; height: 20px; min-width: 20px;" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                 <span>${hook}</span>
               </li>`
               )
@@ -228,10 +231,10 @@ export class UIBuilderService {
           <div id="buy" class="pt-2">
             <button class="w-full ${primaryBtnColor} text-white text-lg font-black py-4 px-6 rounded-2xl shadow-xl hover:shadow-2xl transition duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-2 group">
               <span>${props.ctaText}</span>
-              <svg class="w-5 h-5 transition duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+              <svg width="20" height="20" style="width: 20px; height: 20px; min-width: 20px;" class="w-5 h-5 transition duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </button>
             <p class="text-center text-xs text-slate-500 mt-2.5 flex items-center justify-center gap-1.5">
-              <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
+              <svg width="16" height="16" style="width: 16px; height: 16px; min-width: 16px;" class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
               <span>${props.guaranteeText}</span>
             </p>
           </div>
@@ -280,7 +283,7 @@ export class UIBuilderService {
       <!-- Pain / Traditional -->
       <div class="p-6 sm:p-8 rounded-3xl bg-red-50/60 border-2 border-red-200 space-y-4">
         <div class="flex items-center gap-2 text-red-700 font-black text-lg">
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+          <svg width="24" height="24" style="width: 24px; height: 24px; min-width: 24px;" class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
           <span>${props.isHebrew ? 'המוצרים הרגילים בשוק' : 'Traditional Alternatives'}</span>
         </div>
         <ul class="space-y-3">
@@ -299,7 +302,7 @@ export class UIBuilderService {
       <!-- Solution / Our Brand -->
       <div class="p-6 sm:p-8 rounded-3xl bg-emerald-50/80 border-2 border-emerald-300 space-y-4 shadow-lg">
         <div class="flex items-center gap-2 text-emerald-800 font-black text-lg">
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+          <svg width="24" height="24" style="width: 24px; height: 24px; min-width: 24px;" class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
           <span>${props.brandName}</span>
         </div>
         <ul class="space-y-3">

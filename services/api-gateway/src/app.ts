@@ -7,8 +7,15 @@ import rootRouter from './routes';
 export function createApp(): Application {
   const app = express();
 
-  // Security and utilities middleware
-  app.use(helmet());
+  // Security and utilities middleware (CSP disabled to allow Tailwind CDN, external images, and iframe previews)
+  app.use(
+    helmet({
+      contentSecurityPolicy: false,
+      crossOriginEmbedderPolicy: false,
+      crossOriginResourcePolicy: false,
+      frameguard: false,
+    })
+  );
   app.use(cors());
   app.use(express.json());
   app.use(morgan('dev'));

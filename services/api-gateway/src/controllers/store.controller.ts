@@ -201,6 +201,9 @@ export class StoreController {
         return;
       }
 
+      res.removeHeader('Content-Security-Policy');
+      res.setHeader('X-Frame-Options', 'ALLOWALL');
+      res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.send(html);
     } catch (error) {

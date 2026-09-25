@@ -183,7 +183,6 @@ export const StorePreview: React.FC<StorePreviewProps> = ({ projectId }) => {
             src={previewUrl}
             title="Store Preview"
             className="w-full h-full bg-white border-0"
-            sandbox="allow-scripts allow-same-origin"
           />
         </div>
       </div>
