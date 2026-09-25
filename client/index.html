@@ -2,9 +2,9 @@
 <html lang="he" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><path d='M13 10V3L4 14h7v7l9-11h-7z'/></svg>" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000000'><rect width='24' height='24' rx='3' fill='%23000000'/><text x='12' y='16' font-size='12' font-weight='700' fill='%23fefefe' text-anchor='middle' font-family='sans-serif'>A</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dropship AI Studio - פלטפורמת הדור הבא לבניית חנויות ממירות</title>
+    <title>ACME STUDIO — DROPSHIP AI STORE GENERATOR</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -12,30 +12,57 @@
         theme: {
           extend: {
             colors: {
-              brand: {
-                50: '#eef2ff',
-                100: '#e0e7ff',
-                500: '#6366f1',
-                600: '#4f46e5',
-                700: '#4338ca',
-                900: '#312e81',
-              }
-            }
-          }
-        }
-      }
+              ink: '#000000',
+              gallery: '#fefefe',
+              concrete: '#e3e2e2',
+              ash: '#c3c3c3',
+              steel: '#aeaaaa',
+              pewter: '#666666',
+              terracotta: '#9b1b01',
+              mist: '#eceeee',
+            },
+            borderRadius: {
+              DEFAULT: '3px',
+              sm: '3px',
+              md: '3px',
+              lg: '3px',
+              xl: '3px',
+              '2xl': '3px',
+              '3xl': '3px',
+            },
+          },
+        },
+      };
     </script>
-    <!-- Heebo & Plus Jakarta Sans Google Fonts -->
+    <!-- Google Fonts: Inter & Heebo for crisp architectural typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+      :root {
+        --color-ink-black: #000000;
+        --color-gallery-white: #fefefe;
+        --color-concrete-canvas: #e3e2e2;
+        --color-ash-border: #c3c3c3;
+        --color-steel-mute: #aeaaaa;
+        --color-pewter-caption: #666666;
+        --color-terracotta-alert: #9b1b01;
+      }
+      * {
+        border-radius: 3px !important;
+        box-shadow: none !important;
+      }
       body {
-        font-family: 'Heebo', 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Helvetica Neue', 'Inter', 'Heebo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: #e3e2e2;
+        color: #000000;
+      }
+      .tracking-label {
+        letter-spacing: 0.02em;
       }
     </style>
   </head>
-  <body class="bg-slate-950 text-slate-100 antialiased min-h-screen selection:bg-indigo-500 selection:text-white">
+  <body class="bg-[#e3e2e2] text-black antialiased min-h-screen selection:bg-black selection:text-[#fefefe]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

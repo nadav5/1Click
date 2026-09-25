@@ -4,7 +4,6 @@ import { StoreForm } from './components/StoreForm';
 import { LiveProgress } from './components/LiveProgress';
 import { StorePreview } from './components/StorePreview';
 import { ProjectHistory } from './components/ProjectHistory';
-import { Sparkles, CheckCircle2 } from 'lucide-react';
 
 export default function App() {
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
@@ -30,11 +29,11 @@ export default function App() {
       if (data.success && data.data?.projectId) {
         setActiveProjectId(data.data.projectId);
       } else {
-        alert(data.error || 'שגיאה בשליחת הבקשה');
+        alert(data.error || 'ERROR INITIATING PIPELINE');
       }
     } catch (err) {
       console.error('Failed to submit store generation:', err);
-      alert('שגיאה בתקשורת עם השרת');
+      alert('COMMUNICATION ERROR WITH SERVER');
     } finally {
       setIsSubmitting(false);
     }
@@ -45,15 +44,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#e3e2e2] text-[#000000] flex flex-col font-sans selection:bg-[#000000] selection:text-[#fefefe]">
       <Header />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 py-10 space-y-12">
         
-        {/* Main Store Form */}
+        {/* Main Store Synthesis Form */}
         <StoreForm onSubmit={handleStartGeneration} isLoading={isSubmitting} />
 
-        {/* Live Interactive Progress Screen (PRD Requirement) */}
+        {/* Live Interactive Progress Screen */}
         {activeProjectId && (
           <LiveProgress
             projectId={activeProjectId}
@@ -66,7 +65,7 @@ export default function App() {
           <StorePreview projectId={activeProjectId} />
         )}
 
-        {/* Recent Generated Stores */}
+        {/* Project Archive Catalog */}
         <ProjectHistory
           onSelectProject={(id) => {
             setActiveProjectId(id);
@@ -77,8 +76,11 @@ export default function App() {
 
       </main>
 
-      <footer className="border-t border-slate-900 py-6 text-center text-xs text-slate-600">
-        <p>Dropship AI Studio © 2026 • Powered by Express, TypeScript, Kafka, MongoDB & React</p>
+      <footer className="border-t border-[#c3c3c3] bg-[#e3e2e2] py-8 text-center text-[11px] uppercase tracking-[0.02em] text-[#666666]">
+        <div className="max-w-[1440px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span>ACME STUDIO NEW ZEALAND — EDITORIAL CERAMICS ARCHITECTURE</span>
+          <span>SYSTEM RUNNING ON KAFKA, MONGODB & REACT</span>
+        </div>
       </footer>
     </div>
   );

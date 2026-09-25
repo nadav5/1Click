@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { History, ExternalLink, ChevronLeft, CheckCircle2, Clock } from 'lucide-react';
 
 interface Project {
   _id: string;
@@ -41,25 +40,31 @@ export const ProjectHistory: React.FC<ProjectHistoryProps> = ({ onSelectProject,
     return () => clearInterval(interval);
   }, []);
 
-  if (loading) return null;
-  if (projects.length === 0) return null;
+  if (loading || projects.length === 0) return null;
 
   return (
-    <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 shadow-xl backdrop-blur-xl space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
-        <div className="flex items-center gap-2">
-          <History className="w-4 h-4 text-indigo-400" />
-          <h3 className="text-base font-bold text-white">היסטוריית חנויות שנוצרו ({projects.length})</h3>
+    <div className="bg-[#fefefe] border border-[#000000] p-6 sm:p-10 space-y-6" style={{ borderRadius: '3px' }}>
+      
+      {/* Section Header with Count */}
+      <div className="border-b border-[#000000] pb-4 flex items-baseline justify-between">
+        <div>
+          <span className="text-[11px] uppercase tracking-[0.02em] font-medium text-[#666666] block mb-0.5">
+            PROJECT CATALOG
+          </span>
+          <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-[-0.015em] text-[#000000]">
+            GENERATED EDITIONS [{projects.length}]
+          </h3>
         </div>
         <button
           onClick={fetchHistory}
-          className="text-xs text-slate-400 hover:text-white transition"
+          className="text-[11px] uppercase font-bold tracking-[0.015em] text-[#000000] hover:text-[#666666] transition-none"
         >
-          רענן
+          REFRESH ↺
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      {/* 4-Column Range Grid with 3px gaps */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[3px] bg-[#000000] border border-[#000000]" style={{ borderRadius: '3px' }}>
         {projects.map((p) => {
           const isSelected = p._id === currentProjectId;
           const isDone = p.status === 'COMPLETED';
@@ -68,33 +73,30 @@ export const ProjectHistory: React.FC<ProjectHistoryProps> = ({ onSelectProject,
             <div
               key={p._id}
               onClick={() => onSelectProject(p._id)}
-              className={`p-4 rounded-2xl border cursor-pointer transition text-right space-y-2 ${
+              className={`p-5 cursor-pointer transition-none flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-indigo-600/15 border-indigo-500 shadow-md shadow-indigo-500/10'
-                  : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+                  ? 'bg-[#e3e2e2]'
+                  : 'bg-[#fefefe] hover:bg-[#eceeee]'
               }`}
             >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-indigo-400 font-mono">
-                  {p.copyData?.brandName || `פרויקט ${p._id.slice(-6)}`}
-                </span>
-                <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 ${
-                    isDone
-                      ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                      : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
-                  }`}
-                >
-                  {isDone ? <CheckCircle2 className="w-2.5 h-2.5" /> : <Clock className="w-2.5 h-2.5 animate-spin" />}
-                  <span>{p.status}</span>
-                </span>
+              <div>
+                <div className="flex items-center justify-between text-[11px] font-mono border-b border-[#c3c3c3] pb-2 mb-3">
+                  <span className="font-bold text-[#000000]">
+                    {p.copyData?.brandName?.toUpperCase() || `PROJECT ${p._id.slice(-6).toUpperCase()}`}
+                  </span>
+                  <span className="text-[10px] uppercase font-bold text-[#000000]">
+                    [{isDone ? 'READY' : p.status}]
+                  </span>
+                </div>
+
+                <p className="text-[11px] text-[#666666] truncate font-mono mb-2 dir-ltr">
+                  {p.productUrl}
+                </p>
               </div>
 
-              <p className="text-xs text-slate-400 truncate dir-ltr">{p.productUrl}</p>
-
-              <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-900">
-                <span>{new Date(p.createdAt).toLocaleDateString('he-IL')}</span>
-                <span className="capitalize">{p.designStyle} | {p.targetLanguage.toUpperCase()}</span>
+              <div className="flex items-center justify-between text-[10px] uppercase font-medium text-[#aeaaaa] pt-3 border-t border-[#c3c3c3]">
+                <span>{new Date(p.createdAt).toLocaleDateString('en-GB')}</span>
+                <span>{p.targetLanguage.toUpperCase()} / {p.designStyle.toUpperCase()}</span>
               </div>
             </div>
           );

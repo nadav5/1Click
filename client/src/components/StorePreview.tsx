@@ -1,15 +1,4 @@
 import React, { useState } from 'react';
-import {
-  Monitor,
-  Smartphone,
-  ExternalLink,
-  Download,
-  Copy,
-  Check,
-  Send,
-  Sparkles,
-  RotateCw,
-} from 'lucide-react';
 
 interface StorePreviewProps {
   projectId: string;
@@ -40,14 +29,14 @@ export const StorePreview: React.FC<StorePreviewProps> = ({ projectId }) => {
       });
       const data = await res.json();
       if (data.success) {
-        setPromptFeedback(`השינוי עודכן בהצלחה: "${customPrompt}"`);
+        setPromptFeedback(`APPLIED: "${customPrompt}"`);
         setCustomPrompt('');
         setIframeKey((prev) => prev + 1);
       } else {
-        setPromptFeedback('שגיאה בעדכון השינוי');
+        setPromptFeedback('FAILED TO UPDATE');
       }
-    } catch (err) {
-      setPromptFeedback('שגיאה בתקשורת עם השרת');
+    } catch {
+      setPromptFeedback('COMMUNICATION ERROR');
     } finally {
       setIsApplyingPrompt(false);
     }
@@ -86,116 +75,113 @@ export const StorePreview: React.FC<StorePreviewProps> = ({ projectId }) => {
   };
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 backdrop-blur-xl">
+    <div className="bg-[#fefefe] border border-[#000000] p-6 sm:p-10 space-y-6" style={{ borderRadius: '3px' }}>
       
-      {/* Top Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      {/* Top Header Bar */}
+      <div className="border-b border-[#000000] pb-6 flex flex-col md:flex-row md:items-baseline justify-between gap-4">
         <div>
-          <h3 className="text-xl font-black text-white flex items-center gap-2">
-            <span>תצוגה מקדימה חיה (Live Store Preview)</span>
-            <span className="text-xs bg-emerald-500/20 text-emerald-400 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
-              Interactive
-            </span>
+          <span className="text-[11px] uppercase tracking-[0.02em] font-medium text-[#666666] block mb-1">
+            STAGE PREVIEW [CANVAS]
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-[-0.015em] text-[#000000]">
+            EDITORIAL STOREFRONT STAGE
           </h3>
-          <p className="text-xs text-slate-400">חנות מסחר אלקטרוני ממירה מבוססת React ו-Tailwind</p>
         </div>
 
-        {/* Action Buttons: Device Toggle, Copy, Download, Open */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* Action Controls */}
+        <div className="flex flex-wrap items-center gap-2">
           
-          {/* Responsive Toggle */}
-          <div className="bg-slate-950 p-1 rounded-xl border border-slate-800 flex items-center gap-1">
+          {/* Viewport switch */}
+          <div className="flex border border-[#000000]" style={{ borderRadius: '3px' }}>
             <button
               onClick={() => setDevice('desktop')}
-              className={`p-1.5 rounded-lg transition ${
-                device === 'desktop'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+              className={`px-3 py-1.5 text-[11px] uppercase font-bold tracking-[0.015em] transition-none ${
+                device === 'desktop' ? 'bg-[#000000] text-[#fefefe]' : 'bg-[#fefefe] text-[#000000]'
               }`}
-              title="תצוגת מחשב"
             >
-              <Monitor className="w-4 h-4" />
+              DESKTOP [1440]
             </button>
             <button
               onClick={() => setDevice('mobile')}
-              className={`p-1.5 rounded-lg transition ${
-                device === 'mobile'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+              className={`px-3 py-1.5 text-[11px] uppercase font-bold tracking-[0.015em] border-r border-[#000000] transition-none ${
+                device === 'mobile' ? 'bg-[#000000] text-[#fefefe]' : 'bg-[#fefefe] text-[#000000]'
               }`}
-              title="תצוגת נייד"
             >
-              <Smartphone className="w-4 h-4" />
+              MOBILE [375]
             </button>
           </div>
 
-          {/* Refresh Frame */}
+          {/* Reload frame */}
           <button
             onClick={() => setIframeKey((prev) => prev + 1)}
-            className="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-slate-400 hover:text-white transition"
-            title="רענן תצוגה מקדימה"
+            className="px-3 py-1.5 text-[11px] uppercase font-medium tracking-[0.015em] border border-[#c3c3c3] hover:border-[#000000] text-[#000000] bg-[#fefefe] transition-none"
+            style={{ borderRadius: '3px' }}
           >
-            <RotateCw className="w-4 h-4" />
+            RELOAD ↺
           </button>
 
           {/* Copy React Code */}
           <button
             onClick={handleCopyReactCode}
-            className="px-3 py-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 transition"
+            className="px-3.5 py-1.5 text-[11px] uppercase font-bold tracking-[0.015em] border border-[#000000] bg-[#fefefe] hover:bg-[#000000] text-[#000000] hover:text-[#fefefe] transition-none"
+            style={{ borderRadius: '3px' }}
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? 'הועתק!' : 'העתק קוד React'}</span>
+            {copied ? 'COPIED ✓' : 'COPY REACT CODE →'}
           </button>
 
           {/* Download HTML */}
           <button
             onClick={handleDownloadHtml}
-            className="px-3 py-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 transition"
+            className="px-3.5 py-1.5 text-[11px] uppercase font-bold tracking-[0.015em] border border-[#000000] bg-[#000000] hover:bg-[#fefefe] text-[#fefefe] hover:text-[#000000] transition-none"
+            style={{ borderRadius: '3px' }}
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>הורד אתר מוכן (HTML)</span>
+            DOWNLOAD HTML →
           </button>
 
-          {/* Open full tab */}
+          {/* Fullscreen */}
           <a
             href={previewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-md transition"
-            title="פתח בחלון מלא"
+            className="px-3 py-1.5 text-[11px] uppercase font-bold tracking-[0.015em] border border-[#000000] bg-[#fefefe] hover:bg-[#000000] text-[#000000] hover:text-[#fefefe] transition-none"
+            style={{ borderRadius: '3px' }}
           >
-            <ExternalLink className="w-4 h-4" />
+            ↗
           </a>
         </div>
       </div>
 
       {/* Frame Container */}
-      <div className="flex justify-center bg-slate-950 p-4 sm:p-6 rounded-2xl border border-slate-800/80 overflow-hidden min-h-[580px]">
+      <div className="bg-[#e3e2e2] p-4 sm:p-8 flex justify-center border border-[#c3c3c3]" style={{ borderRadius: '3px' }}>
         <div
-          className={`transition-all duration-300 overflow-hidden shadow-2xl ${
+          className={`transition-none bg-[#fefefe] border border-[#000000] overflow-hidden ${
             device === 'mobile'
-              ? 'w-[375px] h-[667px] rounded-[40px] border-8 border-slate-800'
-              : 'w-full h-[650px] rounded-2xl border border-slate-800'
+              ? 'w-[375px] h-[680px]'
+              : 'w-full h-[720px]'
           }`}
+          style={{ borderRadius: '3px' }}
         >
           <iframe
             key={iframeKey}
             src={previewUrl}
             title="Store Preview"
-            className="w-full h-full bg-white border-0"
+            className="w-full h-full border-0 bg-[#fefefe]"
           />
         </div>
       </div>
 
-      {/* Customization Prompt Box (PRD Feature: "תשנה את הכפתורים לכחול", etc.) */}
-      <div className="bg-slate-950/70 border border-slate-800/90 rounded-2xl p-4 sm:p-5 space-y-3">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-indigo-400" />
-          <h4 className="text-sm font-bold text-white">עריכת החנות בפרומפט (AI Customization)</h4>
-          <span className="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded">Astra Co-Pilot</span>
+      {/* Editorial Co-Pilot Prompt Box */}
+      <div className="border border-[#c3c3c3] p-5 sm:p-6 bg-[#fefefe] space-y-3" style={{ borderRadius: '3px' }}>
+        <div className="flex items-center justify-between">
+          <span className="text-[12px] uppercase font-bold tracking-[0.015em] text-[#000000]">
+            EDITORIAL CO-PILOT [NATURAL LANGUAGE REVISION]
+          </span>
+          <span className="text-[10px] uppercase font-mono text-[#666666]">
+            ACME ASTRA PROMPT
+          </span>
         </div>
-        <p className="text-xs text-slate-400">
-          רוצה לשנות משהו? כתוב בשפה חופשית (למשל: "תשנה את כפתור הרכישה לזהב", "תוסיף עוד ביקורת מלקוח בישראל")
+        <p className="text-[11px] uppercase tracking-[0.015em] text-[#666666]">
+          SUBMIT SPECIFIC PROMPT DIRECTIVES (E.G. "CHANGE CALL-TO-ACTION TO TERRACOTTA", "ADD 3 VERIFIED REVIEWS FROM LONDON").
         </p>
 
         <form onSubmit={handleApplyPrompt} className="flex gap-2">
@@ -203,24 +189,24 @@ export const StorePreview: React.FC<StorePreviewProps> = ({ projectId }) => {
             type="text"
             value={customPrompt}
             onChange={(e) => setCustomPrompt(e.target.value)}
-            placeholder="למשל: תשנה את הכפתורים לצבע כתום והוסף טיימר של 10 דקות..."
-            className="flex-1 bg-slate-900 border border-slate-700/80 focus:border-indigo-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none"
+            placeholder="ENTER REVISION DIRECTIVE..."
+            className="flex-1 bg-[#fefefe] border border-[#c3c3c3] focus:border-[#000000] px-4 py-2.5 text-xs text-[#000000] placeholder:text-[#aeaaaa] uppercase tracking-[0.015em] outline-none"
+            style={{ borderRadius: '3px' }}
             disabled={isApplyingPrompt}
           />
           <button
             type="submit"
             disabled={isApplyingPrompt || !customPrompt.trim()}
-            className="bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-800 disabled:text-slate-600 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl flex items-center gap-2 transition"
+            className="px-5 py-2.5 text-[11px] uppercase font-bold tracking-[0.02em] border border-[#000000] bg-[#000000] hover:bg-[#fefefe] text-[#fefefe] hover:text-[#000000] disabled:bg-[#c3c3c3] disabled:text-[#666666] disabled:border-[#c3c3c3] transition-none"
+            style={{ borderRadius: '3px' }}
           >
-            <span>{isApplyingPrompt ? 'מעדכן...' : 'החל שינוי'}</span>
-            <Send className="w-3.5 h-3.5" />
+            {isApplyingPrompt ? 'PROCESSING...' : 'APPLY DIRECTIVE →'}
           </button>
         </form>
 
         {promptFeedback && (
-          <p className="text-xs font-semibold text-emerald-400 mt-1 flex items-center gap-1.5">
-            <Check className="w-3.5 h-3.5" />
-            <span>{promptFeedback}</span>
+          <p className="text-[11px] uppercase font-bold tracking-[0.02em] text-[#000000] mt-1">
+            ✓ {promptFeedback}
           </p>
         )}
       </div>
