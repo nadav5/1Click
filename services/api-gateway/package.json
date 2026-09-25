@@ -6,7 +6,8 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "dev": "ts-node-dev --respawn --transpile-only src/index.ts"
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "test": "tsc && node dist/test/verify-prd.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
@@ -23,6 +24,8 @@
     "@types/express": "^5.0.0",
     "@types/morgan": "^1.9.9",
     "@types/node": "^22.13.4",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.0",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.7.3"
   }

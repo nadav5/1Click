@@ -1,10 +1,12 @@
-import { Producer } from 'kafkajs';
+import { Producer, Partitioners } from 'kafkajs';
 import { kafkaClient } from '../config/kafka';
 import { config } from '../config/env';
 
 export interface StoreGenerationRequestPayload {
   projectId: string;
   productUrl: string;
+  targetLanguage: string;
+  designStyle: string;
   createdAt: string;
 }
 
@@ -16,6 +18,7 @@ export class KafkaProducerService {
   private constructor() {
     this.producer = kafkaClient.producer({
       allowAutoTopicCreation: true,
+      createPartitioner: Partitioners.LegacyPartitioner,
       transactionTimeout: 30000,
     });
   }

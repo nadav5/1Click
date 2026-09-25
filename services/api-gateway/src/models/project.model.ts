@@ -13,14 +13,50 @@ export enum ProjectStatus {
   FAILED = 'FAILED',
 }
 
+export enum DesignStyle {
+  MINIMALIST = 'minimalist',
+  AGGRESSIVE = 'aggressive',
+  LUXURY = 'luxury',
+  MODERN = 'modern',
+}
+
+export enum TargetLanguage {
+  EN = 'en',
+  HE = 'he',
+  ES = 'es',
+  FR = 'fr',
+  DE = 'de',
+}
+
 export interface IProject extends Document {
   productUrl: string;
+  targetLanguage: TargetLanguage;
+  designStyle: DesignStyle;
   status: ProjectStatus;
   progressStep: string;
   rawProductData?: Record<string, unknown>;
-  copyData?: Record<string, unknown>;
-  imageAssets?: Record<string, unknown>[];
-  generatedStoreCode?: Record<string, unknown>;
+  copyData?: {
+    brandName?: string;
+    marketingHooks?: string[];
+    productDescription?: string;
+    faqs?: Array<{ question: string; answer: string }>;
+    benefits?: string[];
+  };
+  imageAssets?: Array<{
+    type: 'original' | 'bg_removed' | 'lifestyle';
+    url: string;
+    caption?: string;
+  }>;
+  generatedStoreCode?: {
+    reactCode?: string;
+    ast?: Record<string, unknown>;
+    components?: Record<string, unknown>;
+    previewUrl?: string;
+  };
+  customizationHistory?: Array<{
+    prompt: string;
+    timestamp: Date;
+  }>;
   error?: string | null;
   history: Array<{
     status: ProjectStatus;
@@ -37,6 +73,16 @@ const ProjectSchema = new Schema<IProject>(
       type: String,
       required: [true, 'productUrl is required'],
       trim: true,
+    },
+    targetLanguage: {
+      type: String,
+      enum: Object.values(TargetLanguage),
+      default: TargetLanguage.EN,
+    },
+    designStyle: {
+      type: String,
+      enum: Object.values(DesignStyle),
+      default: DesignStyle.MINIMALIST,
     },
     status: {
       type: String,
@@ -64,6 +110,12 @@ const ProjectSchema = new Schema<IProject>(
       type: Schema.Types.Mixed,
       default: null,
     },
+    customizationHistory: [
+      {
+        prompt: { type: String, required: true },
+        timestamp: { type: Date, default: Date.now },
+      },
+    ],
     error: {
       type: String,
       default: null,
