@@ -3,6 +3,9 @@ import { z } from 'zod';
 import { projectService } from '../services/project.service';
 import { sseService } from '../services/sse.service';
 import { DesignStyle, TargetLanguage, ProjectStatus } from '../models/project.model';
+import { storeManagerService } from '../services/store-manager.service';
+import { storefrontRendererService } from '../services/storefront-renderer.service';
+import { ThemeStyle } from '../models/store.model';
 
 const generateStoreSchema = z.object({
   productUrl: z
@@ -29,7 +32,178 @@ const updateStatusSchema = z.object({
   error: z.string().optional(),
 });
 
+const importProductSchema = z.object({
+  url: z.string().url('A valid URL is required'),
+  category: z.string().optional(),
+  profitMultiplier: z.number().positive().optional(),
+  customPrice: z.number().positive().optional(),
+  isFeatured: z.boolean().optional(),
+});
+
 export class StoreController {
+  // ==========================================
+  // MULTI-PRODUCT SHOPIFY STORE ENDPOINTS
+  // ==========================================
+
+  public async getDefaultStore(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const store = await storeManagerService.getDefaultStore();
+      res.status(200).json({
+        success: true,
+        data: store,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public async getStoreById(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id } = req.params as { id: string };
+      const store = await storeManagerService.getStoreById(id);
+      if (!store) {
+        res.status(404).json({ success: false, error: 'Store not found' });
+        return;
+      }
+      res.status(200).json({ success: true, data: store });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public async getStoreBySlug(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { slug } = req.params as { slug: string };
+      const store = await storeManagerService.getStoreBySlug(slug);
+      if (!store) {
+        res.status(404).json({ success: false, error: 'Store not found' });
+        return;
+      }
+      res.status(200).json({ success: true, data: store });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public async updateStoreTheme(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id } = req.params as { id: string };
+      const { theme } = req.body;
+
+      if (!theme || !Object.values(ThemeStyle).includes(theme)) {
+        res.status(400).json({
+          success: false,
+          error: `Invalid theme style. Must be one of: ${Object.values(ThemeStyle).join(', ')}`,
+        });
+        return;
+      }
+
+      const updated = await storeManagerService.updateTheme(id, theme as ThemeStyle);
+      if (!updated) {
+        res.status(404).json({ success: false, error: 'Store not found' });
+        return;
+      }
+
+      res.status(200).json({
+        success: true,
+        message: 'Theme updated successfully',
+        data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public async importProductToStore(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id } = req.params as { id: string };
+      const validation = importProductSchema.safeParse(req.body);
+
+      if (!validation.success) {
+        res.status(400).json({
+          success: false,
+          error: 'Validation Error',
+          details: validation.error.flatten().fieldErrors,
+        });
+        return;
+      }
+
+      const result = await storeManagerService.importProductFromAliExpress(id, validation.data);
+
+      res.status(201).json({
+        success: true,
+        message: 'Product imported successfully into store catalog',
+        data: {
+          store: result.store,
+          product: result.product,
+        },
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public async deleteProductFromStore(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id, productId } = req.params as { id: string; productId: string };
+      const updated = await storeManagerService.deleteProduct(id, productId);
+      if (!updated) {
+        res.status(404).json({ success: false, error: 'Store not found' });
+        return;
+      }
+      res.status(200).json({
+        success: true,
+        message: 'Product removed from catalog',
+        data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public async toggleProductFeatured(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id, productId } = req.params as { id: string; productId: string };
+      const updated = await storeManagerService.toggleFeatured(id, productId);
+      if (!updated) {
+        res.status(404).json({ success: false, error: 'Store not found' });
+        return;
+      }
+      res.status(200).json({
+        success: true,
+        message: 'Product featured status toggled',
+        data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public async renderLiveStorefront(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { slug, productId } = req.params as { slug?: string; productId?: string };
+      let store = slug ? await storeManagerService.getStoreBySlug(slug) : null;
+
+      if (!store) {
+        store = await storeManagerService.getDefaultStore();
+      }
+
+      const html = storefrontRendererService.renderStore(store, productId);
+
+      res.removeHeader('Content-Security-Policy');
+      res.setHeader('X-Frame-Options', 'ALLOWALL');
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.send(html);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  // ==========================================
+  // SINGLE-PRODUCT LANDING PIPELINE (PRESERVED)
+  // ==========================================
+
   public async generateStore(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const validationResult = generateStoreSchema.safeParse(req.body);
@@ -103,13 +277,11 @@ export class StoreController {
         return;
       }
 
-      // Set headers for Server-Sent Events (SSE)
       res.setHeader('Content-Type', 'text/event-stream');
       res.setHeader('Cache-Control', 'no-cache');
       res.setHeader('Connection', 'keep-alive');
       res.flushHeaders?.();
 
-      // Send initial status event
       res.write(
         `event: initial\ndata: ${JSON.stringify({
           projectId: project._id,
@@ -119,7 +291,6 @@ export class StoreController {
         })}\n\n`
       );
 
-      // Register client for live broadcasts
       sseService.addClient(id, res);
     } catch (error) {
       next(error);

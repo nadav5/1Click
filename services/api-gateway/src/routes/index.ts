@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
 import storeRoutes from './store.routes';
+import { storeController } from '../controllers/store.controller';
 import mongoose from 'mongoose';
 
 const rootRouter = Router();
@@ -15,6 +16,11 @@ rootRouter.get('/health', (req: Request, res: Response) => {
     },
   });
 });
+
+// Live customer-facing storefront routes
+rootRouter.get('/store/:slug/p/:productId', storeController.renderLiveStorefront.bind(storeController));
+rootRouter.get('/store/:slug', storeController.renderLiveStorefront.bind(storeController));
+rootRouter.get('/store', storeController.renderLiveStorefront.bind(storeController));
 
 // API routes
 rootRouter.use('/api', storeRoutes);

@@ -1,118 +1,103 @@
-# Dropship AI Studio - Full Platform
+# Dropship AI Studio — פלטפורמת איקומרס מלאה לחנויות דרופשיפינג (Shopify-Style Platform)
 
-An event-driven microservices SaaS platform that automatically transforms raw AliExpress product URLs into customized, high-converting, single-product React e-commerce stores using AI and Kafka event streaming.
-
----
-
-## 🏗️ Architecture Overview
-
-```
-[ Dropship AI Studio Frontend (React + Vite) ]
-        │
-        │ 1. POST /api/generate-store (URL, Language, Style)
-        ▼
-┌────────────────────────────────────────────────────────┐
-│                  API Gateway Service                   │
-│          (Node.js, Express, TypeScript, SSE)           │
-└────────────┬─────────────────────────────┬─────────────┘
-             │                             │
-             │ Save Initial (PENDING)      │ Publish Request
-             ▼                             ▼
-     ┌───────────────┐           ┌───────────────────┐
-     │    MongoDB    │           │   Apache Kafka    │
-     │ (Port: 27017) │           │   (Port: 9092)    │
-     └───────▲───────┘           └─────────┬─────────┘
-             │                             │
-             │                             ▼ Topic: store-generation-requests
-             │                   ┌───────────────────────────────┐
-             │ Updates status    │       Pipeline Workers        │
-             │ and assets        │   (Microservices A, B, C, D)  │
-             │                   └─────────┬─────────────────────┘
-             │                             │
-             ├─────────────────────────────┼─► Service A: Scraper (extract specs & images)
-             ├─────────────────────────────┼─► Service B: AI Copywriter (brand, hooks, FAQs)
-             ├─────────────────────────────┼─► Service C: AI Image Studio (lifestyle & bg removal)
-             └─────────────────────────────┴─► Service D: UI Builder (React store & live HTML)
-                                                   │
-                                                   ▼ Real-Time SSE Stream (/api/projects/:id/stream)
-                                  [ Live Interactive Preview & Customization ]
-```
+פלטפורמת SaaS מתקדמת מבוססת Event-Driven Microservices המאפשרת לדרופשיפרים לבנות חנות איקומרס רב-מוצרית מלאה, לייבא מוצרים באופן רציף מאליאקספרס לפי קטגוריות, לבחור סגנונות עיצוב יוקרתיים בהשראת Refero Design (שאינם לבן פשוט), ולקבל קישור ישיר חי לחנות מוכנה למכירה עם עגלת קניות נשלפת ותהליך צ'קאאוט מלא.
 
 ---
 
-## 🚀 One-Click Launch (Recommended)
+## 🌟 יכולות המערכת המרכזיות (Key Features)
 
-To start the entire platform (Infrastructure, Gateway, Pipeline Workers, and Client Dashboard) in one click:
+1. **חנות שופיפיי מלאה ורב-מוצרית (Multi-Product Shopify Storefront)**:
+   - **דף בית יוקרתי ועשיר**: טקסטורות עדינות, הילות תאורה, הירו באנר מרשים, ועמודי תווך לאמון (משלוח מהיר, 30 ימי ניסיון, תשלום מאובטח).
+   - **סרגל קטגוריות אינטראקטיבי**: סינון מיידי של מוצרים (אלקטרוניקה, בית, אופנה, טיפוח ועוד).
+   - **עמוד מוצר מלא (Product Detail Modal / Page)**: גלריית תמונות מתחלפת, מבצעי כמות ובאנדלים ("קנה 2 קבל 15% הנחה"), מפרט טכני, ושאלות נפוצות (FAQs).
+   - **עגלת קניות נשלפת (Slide-Over Cart Drawer)**: מד התקדמות אינטראקטיבי למשלוח חינם מעל ₪199, עדכון כמויות, ומעבר לתשלום.
+   - **צ'קאאוט ב-3 שלבים**: סימולציית תשלום מקצועית באשראי, Bit או Apple Pay עם הפקת אישור הזמנה ומספר מעקב.
+
+2. **גלריית עיצוב בהשראת Refero Design Showcase**:
+   - 👑 **Luxury Editorial**: יוקרה שקטה, אבן שמפניה חמימה (`#FAF7F2`), כותרות סריף אדיטוריאליות, נגיעות ברונזה וזהב.
+   - ⚡ **Modern Minimalist**: מינימליזם טכנולוגי, צפחה ערפילית (`#F4F5F7`), זכוכית שקופה וכחול ספיר אפל (`#0071E3`).
+   - 💥 **Neo-Brutalist**: קווי מתאר שחורים בולטים (2px black), צלליות אופסט טקטיליות, צהוב ניאון זרחני ומדבקות דחיפות.
+   - 🌌 **Dark Luxe Midnight**: שחור אובסידיאן עמוק (`#0B0F17`), כרטיסי זכוכית כהים, והדגשות אמרלד/ציאן זוהרות.
+
+3. **ייבוא מוצרים רציף מאליאקספרס (Continuous Product Importer)**:
+   - הדבקת קישור מאליאקספרס בכל רגע מדשבורד המוכר.
+   - בחירת קטגוריה וקביעת מקדם רווח (Markup Multiplier).
+   - סריקה ועיבוד תמונות אוטומטיים + קופירייטינג שיווקי בעברית ו-FAQs מובנים.
+   - הזרקה מיידית לקטלוג החנות החיה.
+
+4. **קישור חי ומוכן לשיתוף (Shareable Live Store)**:
+   - קישור קבוע וממותג: `http://localhost:5000/store/:slug` או דרך הפרוקסי בדשבורד.
+   - כפתור העתקה מהירה בלחיצה אחת לפרסום בטיקטוק, מודעות מטא, אינסטגרם או וואטסאפ.
+
+---
+
+## 🚀 הפעלה בלחיצה אחת (One-Click Launch)
+
+להרמת כל המערכת (תשתית Docker, בסיס נתונים, Kafka, API Gateway ודשבורד הלקוח) בלחיצה אחת:
 
 ### Windows Explorer:
-Double-click **[`start.bat`](file:///c:/programming/Project/createWeb/start.bat)** in the root directory.
+לחץ דאבל-קליק על הקובץ **`start.bat`** בתיקיית הפרויקט הראשית.
 
 ### PowerShell:
 ```powershell
 .\start.ps1
 ```
 
-This will automatically:
-1. Verify / start Docker Desktop.
-2. Spin up MongoDB, Zookeeper, and Kafka containers.
-3. Start the API Gateway on port `5000`.
-4. Start the Pipeline Workers (Kafka consumers for Services A, B, C, D).
-5. Start the React Client Dashboard on port `5173`.
-6. Open your browser to `http://localhost:5173`!
+הסקריפט ירים אוטומטית:
+1. מכולות Docker: MongoDB (פורט 27017), Kafka (פורט 9092), Zookeeper (פורט 2181).
+2. API Gateway: `http://localhost:5000`
+3. Pipeline Worker: סוכני ה-AI והסריקה.
+4. דשבורד React: `http://localhost:5173`
+5. ויפתח אוטומטית את הדפדפן לעבודה מיידית!
+
+לכיבוי כל המערכת והמכולות:
+לחץ דאבל-קליק על **`stop.bat`** או הרץ `.\stop.ps1`.
 
 ---
 
-## 🛑 One-Click Shutdown
+## 🧪 בדיקות מערכת אוטומטיות (Verification & Tests)
 
-Double-click **[`stop.bat`](file:///c:/programming/Project/createWeb/stop.bat)** or run `.\stop.ps1`.
-This cleanly terminates all background microservices, frontend windows, and Docker containers.
-
----
-
-## 📦 System Components
-
-### 1. `client/` (Frontend React Dashboard)
-- **Framework:** React 19, Vite, Tailwind CSS, Lucide Icons.
-- **Store Form:** AliExpress URL input with quick sample links, Target Language selector (עברית RTL / English LTR), and Design Style selector (Minimalist, Direct-Response, Luxury, Modern).
-- **Interactive Wait Screen:** Connected via Server-Sent Events (SSE) to `/api/projects/:id/stream` showing live progress across all 4 pipeline stages.
-- **Live Preview:** Sandboxed iframe rendering the generated store with desktop/mobile device switcher.
-- **AI Customization Co-Pilot:** Input box allowing real-time prompt adjustments ("תשנה את הכפתורים לכתום", "תוסיף עוד ביקורות").
-- **Code Export:** 1-click Download HTML and Copy React component code.
-
-### 2. `services/api-gateway/` (API Gateway)
-- **Framework:** Express, TypeScript, Mongoose, KafkaJS.
-- **Routes:**
-  - `POST /api/generate-store`: Accepts `{ productUrl, targetLanguage, designStyle }`, validates with Zod, saves to MongoDB, produces to Kafka.
-  - `GET /api/projects`: Lists recent projects.
-  - `GET /api/projects/:id`: Retrieves project details and status.
-  - `GET /api/projects/:id/stream`: Server-Sent Events (SSE) endpoint for real-time progress push.
-  - `GET /api/projects/:id/preview`: Returns rendered HTML of the store for iframe embedding.
-  - `POST /api/projects/:id/customize`: Handles prompt tweaks.
-  - `GET /api/projects/:id/export`: Exports full React and HTML code.
-  - `GET /health`: Health-check endpoint.
-
-### 3. `services/pipeline-worker/` (AI Pipeline Microservices)
-- **Service A (Scraper Service):** Extracts product title, pricing, specs, and high-res images with anti-bot resilience.
-- **Service B (AI Copywriter Service):** Generates brand name, emotional hooks, pain-vs-solution copy, and FAQs in Hebrew or English. Supports OpenAI API key via `.env` or built-in generative marketing engine.
-- **Service C (AI Image Studio Service):** Organizes and synthesizes Hero, Lifestyle, and Before/After visual comparison assets.
-- **Service D (UI Builder Service):** Implements the **Master Prompt** architecture, producing a conversion-optimized React store with countdown urgency, reviews, trust badges, and sticky mobile purchase bar.
-
----
-
-## 🧪 Automated Verification Test Suites
-
-To verify all components independently:
+כל רכיבי המערכת מכוסים בבדיקות יחידה ואינטגרציה מלאות:
 
 ```bash
-# 1. Test API Gateway & PRD requirements (33 tests)
+# בדיקות API Gateway, חנויות שופיפיי וסגנונות Refero (40 בדיקות שעוברות ב-100%):
 cd services/api-gateway
 npm test
 
-# 2. Test End-to-End Pipeline Services A, B, C, D (20 tests)
+# בדיקות Pipeline Worker (סריקה, קופירייטינג, תמונות, UI - 20 בדיקות שעוברות ב-100%):
 cd services/pipeline-worker
 npm test
 
-# 3. Test React Client build
+# בניית ה-Frontend:
 cd client
 npm run build
+```
+
+---
+
+## 📦 מבנה הפרויקט (Project Structure)
+
+```
+createWeb/
+├── client/                     # דשבורד המוכר (React 19 + Vite + Tailwind + Lucide)
+│   ├── src/components/
+│   │   ├── LiveStoreBar.tsx            # סרגל חנות, קישור ישיר ובורר מכשירים
+│   │   ├── ThemeGallery.tsx            # גלריית 4 סגנונות Refero
+│   │   ├── ProductCatalogManager.tsx   # ניהול קטלוג מוצרים
+│   │   ├── ShopifyStorePreview.tsx     # תצוגה מקדימה חיה של חנות המכירה
+│   │   └── AddProductModal.tsx         # מודאל ייבוא מוצר מאליאקספרס
+├── services/
+│   ├── api-gateway/            # Express + TypeScript API Gateway
+│   │   ├── src/models/store.model.ts               # מודל חנות שופיפיי
+│   │   ├── src/services/store-manager.service.ts   # ניהול חנויות וייבוא מאליאקספרס
+│   │   ├── src/services/storefront-renderer.service.ts # מנוע רינדור חנות חיה ב-4 סגנונות
+│   │   └── src/test/verify-prd.ts                  # חבילת בדיקות מורחבת (40/40 עוברות)
+│   └── pipeline-worker/        # Event-driven AI pipeline worker microservices
+│       ├── src/services/scraper.service.ts         # סורק אליאקספרס חכם
+│       ├── src/services/copywriter.service.ts      # מנוע קופירייטינג בעברית
+│       ├── src/services/image-studio.service.ts    # עיבוד תמונות ואופטימיזציה
+│       └── src/services/ui-builder.service.ts      # מחולל קוד UI
+├── docker-compose.yml          # Kafka, Zookeeper, MongoDB
+├── start.bat                   # סקריפט הרמה מלא בלחיצה אחת
+└── stop.bat                    # סקריפט כיבוי מלא
 ```
