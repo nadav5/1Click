@@ -158,6 +158,109 @@ export class StoreController {
       next(error);
     }
   }
+
+  public async listProjects(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const projects = await projectService.listProjects();
+      res.status(200).json({
+        success: true,
+        data: projects,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public async previewStore(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id } = req.params as { id: string };
+      const project = await projectService.getProjectById(id);
+
+      if (!project) {
+        res.status(404).send('<h3>Project not found</h3>');
+        return;
+      }
+
+      const html = (project.generatedStoreCode as any)?.htmlBundle;
+      if (!html) {
+        res.status(200).send(`
+          <!DOCTYPE html>
+          <html>
+            <head><meta charset="utf-8"><script src="https://cdn.tailwindcss.com"></script></head>
+            <body class="bg-slate-50 min-h-screen flex items-center justify-center p-6 text-center font-sans">
+              <div class="max-w-md p-8 bg-white rounded-3xl shadow-xl border border-slate-200 space-y-4">
+                <div class="w-12 h-12 mx-auto rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 text-2xl animate-spin">⏳</div>
+                <h2 class="text-xl font-bold text-slate-800">החנות נמצאת בתהליך בנייה</h2>
+                <p class="text-sm text-slate-500">סטטוס נוכחי: ${project.status} (${project.progressStep})</p>
+                <p class="text-xs text-slate-400">העמוד יתרענן אוטומטית עם סיום התהליך...</p>
+                <script>setTimeout(function() { window.location.reload(); }, 3000);</script>
+              </div>
+            </body>
+          </html>
+        `);
+        return;
+      }
+
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.send(html);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public async customizeStore(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id } = req.params as { id: string };
+      const { prompt } = req.body;
+
+      if (!prompt || typeof prompt !== 'string') {
+        res.status(400).json({
+          success: false,
+          error: 'prompt is required',
+        });
+        return;
+      }
+
+      const project = await projectService.customizeProject(id, prompt);
+      if (!project) {
+        res.status(404).json({ success: false, error: 'Project not found' });
+        return;
+      }
+
+      res.status(200).json({
+        success: true,
+        message: 'Customization applied successfully',
+        data: project,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public async exportStore(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id } = req.params as { id: string };
+      const project = await projectService.getProjectById(id);
+
+      if (!project || !project.generatedStoreCode) {
+        res.status(404).json({ success: false, error: 'Store code not found or not yet generated' });
+        return;
+      }
+
+      res.status(200).json({
+        success: true,
+        data: {
+          projectId: project._id,
+          productUrl: project.productUrl,
+          brandName: (project.copyData as any)?.brandName || 'Store',
+          reactCode: (project.generatedStoreCode as any).reactCode,
+          htmlBundle: (project.generatedStoreCode as any).htmlBundle,
+        },
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 
 export const storeController = new StoreController();

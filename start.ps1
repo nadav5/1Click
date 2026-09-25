@@ -1,12 +1,12 @@
-Write-Host "===================================================" -ForegroundColor Cyan
-Write-Host "  Starting AI Dropshipping SaaS System (Phase 1)" -ForegroundColor Cyan
-Write-Host "===================================================" -ForegroundColor Cyan
+Write-Host "===================================================================" -ForegroundColor Cyan
+Write-Host "  Starting Dropship AI Studio - Full Platform" -ForegroundColor Cyan
+Write-Host "===================================================================" -ForegroundColor Cyan
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $scriptDir
 
 # 1. Check Docker
-Write-Host "`n[1/3] Checking Docker daemon status..." -ForegroundColor Yellow
+Write-Host "`n[1/4] Checking Docker daemon status..." -ForegroundColor Yellow
 $dockerOk = $false
 try {
     $null = docker info 2>&1
@@ -32,7 +32,7 @@ if (-not $dockerOk) {
 }
 
 # 2. Spin up containers
-Write-Host "`n[2/3] Starting Docker containers (Zookeeper, Kafka, MongoDB)..." -ForegroundColor Yellow
+Write-Host "`n[2/4] Starting Docker infrastructure (Zookeeper, Kafka, MongoDB)..." -ForegroundColor Yellow
 docker compose up -d
 if ($LASTEXITCODE -ne 0) {
     Write-Host "[ERROR] Failed to start Docker containers." -ForegroundColor Red
@@ -41,23 +41,27 @@ if ($LASTEXITCODE -ne 0) {
 
 Start-Sleep -Seconds 5
 
-# 3. Start API Gateway
-Write-Host "`n[3/3] Launching API Gateway in a dedicated window..." -ForegroundColor Yellow
+# 3. Launch Services
+Write-Host "`n[3/4] Launching Microservices & Client..." -ForegroundColor Yellow
 $gatewayDir = Join-Path $scriptDir "services\api-gateway"
-if (-not (Test-Path (Join-Path $gatewayDir "node_modules"))) {
-    Write-Host "[INFO] Installing dependencies in services\api-gateway..." -ForegroundColor Yellow
-    Push-Location $gatewayDir
-    & npm.cmd install
-    Pop-Location
-}
+$workerDir = Join-Path $scriptDir "services\pipeline-worker"
+$clientDir = Join-Path $scriptDir "client"
 
-Start-Process cmd.exe -ArgumentList "/k cd /d `"$gatewayDir`" && echo API Gateway Live Logs && npm.cmd run dev"
+Start-Process cmd.exe -ArgumentList "/k title Dropship - API Gateway && cd /d `"$gatewayDir`" && npm.cmd run dev"
+Start-Process cmd.exe -ArgumentList "/k title Dropship - Pipeline Worker && cd /d `"$workerDir`" && npm.cmd run dev"
+Start-Process cmd.exe -ArgumentList "/k title Dropship - Frontend Client && cd /d `"$clientDir`" && npm.cmd run dev"
 
-Write-Host "`n===================================================" -ForegroundColor Green
-Write-Host " System is UP and running!" -ForegroundColor Green
-Write-Host " - API Gateway:  http://localhost:5000" -ForegroundColor White
-Write-Host " - Health Check: http://localhost:5000/health" -ForegroundColor White
-Write-Host " - Kafka:        localhost:9092" -ForegroundColor White
-Write-Host " - MongoDB:      localhost:27017" -ForegroundColor White
+# 4. Open Browser
+Write-Host "`n[4/4] Opening browser to web dashboard..." -ForegroundColor Yellow
+Start-Sleep -Seconds 4
+Start-Process "http://localhost:5173"
+
+Write-Host "`n===================================================================" -ForegroundColor Green
+Write-Host " Dropship AI Studio is fully UP and RUNNING!" -ForegroundColor Green
+Write-Host " - Frontend Dashboard: http://localhost:5173" -ForegroundColor White
+Write-Host " - API Gateway:        http://localhost:5000" -ForegroundColor White
+Write-Host " - Health Check:       http://localhost:5000/health" -ForegroundColor White
+Write-Host " - Kafka Broker:       localhost:9092" -ForegroundColor White
+Write-Host " - MongoDB:            localhost:27017" -ForegroundColor White
 Write-Host " To stop everything, run .\stop.ps1 or stop.bat" -ForegroundColor Cyan
-Write-Host "===================================================" -ForegroundColor Green
+Write-Host "===================================================================" -ForegroundColor Green

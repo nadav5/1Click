@@ -1,204 +1,118 @@
-# AI Dropshipping Store Generator - Phase 1 (Infrastructure & API Gateway)
+# Dropship AI Studio - Full Platform
 
-An event-driven microservices SaaS platform that automatically generates high-converting React e-commerce stores from AliExpress product URLs.
+An event-driven microservices SaaS platform that automatically transforms raw AliExpress product URLs into customized, high-converting, single-product React e-commerce stores using AI and Kafka event streaming.
 
 ---
 
 ## 🏗️ Architecture Overview
 
-The system processes long-running AI pipelines (scraping, copywriting, image processing, UI generation) asynchronously using Apache Kafka and MongoDB:
-
 ```
-[ Client / Postman ]
-        │  POST /api/generate-store
+[ Dropship AI Studio Frontend (React + Vite) ]
+        │
+        │ 1. POST /api/generate-store (URL, Language, Style)
         ▼
-┌──────────────────────────────────────────────┐
-│             API Gateway Service              │
-│       (Node.js, Express, TypeScript)         │
-└──────┬───────────────────────────────┬───────┘
-       │                               │
-       │ 1. Save Initial Project       │ 2. Publish Message
-       ▼ (Status: PENDING)             ▼ (Topic: store-generation-requests)
-┌─────────────────┐             ┌───────────────────────────────────┐
-│     MongoDB     │             │           Apache Kafka            │
-│  (Port: 27017)  │             │   (Port: 9092 / Zookeeper: 2181)  │
-└─────────────────┘             └─────────────────┬─────────────────┘
-                                                  │
-                                                  ▼ (Future microservices)
-                                        [ Scraper Service ]
-                                        [ AI Copywriter Service ]
-                                        [ AI Image Studio Service ]
-                                        [ UI Builder Service ]
+┌────────────────────────────────────────────────────────┐
+│                  API Gateway Service                   │
+│          (Node.js, Express, TypeScript, SSE)           │
+└────────────┬─────────────────────────────┬─────────────┘
+             │                             │
+             │ Save Initial (PENDING)      │ Publish Request
+             ▼                             ▼
+     ┌───────────────┐           ┌───────────────────┐
+     │    MongoDB    │           │   Apache Kafka    │
+     │ (Port: 27017) │           │   (Port: 9092)    │
+     └───────▲───────┘           └─────────┬─────────┘
+             │                             │
+             │                             ▼ Topic: store-generation-requests
+             │                   ┌───────────────────────────────┐
+             │ Updates status    │       Pipeline Workers        │
+             │ and assets        │   (Microservices A, B, C, D)  │
+             │                   └─────────┬─────────────────────┘
+             │                             │
+             ├─────────────────────────────┼─► Service A: Scraper (extract specs & images)
+             ├─────────────────────────────┼─► Service B: AI Copywriter (brand, hooks, FAQs)
+             ├─────────────────────────────┼─► Service C: AI Image Studio (lifestyle & bg removal)
+             └─────────────────────────────┴─► Service D: UI Builder (React store & live HTML)
+                                                   │
+                                                   ▼ Real-Time SSE Stream (/api/projects/:id/stream)
+                                  [ Live Interactive Preview & Customization ]
 ```
 
 ---
 
-## 📦 Tech Stack (Phase 1)
+## 🚀 One-Click Launch (Recommended)
 
-- **Language & Runtime:** Node.js (v20+), TypeScript (ES2022)
-- **Web Framework:** Express.js, Helmet, CORS, Morgan, Zod
-- **Database & ODM:** MongoDB 7.0, Mongoose 8
-- **Message Broker:** Apache Kafka 7.5.0 (Confluent), Zookeeper
-- **Orchestration:** Docker Compose
+To start the entire platform (Infrastructure, Gateway, Pipeline Workers, and Client Dashboard) in one click:
+
+### Windows Explorer:
+Double-click **[`start.bat`](file:///c:/programming/Project/createWeb/start.bat)** in the root directory.
+
+### PowerShell:
+```powershell
+.\start.ps1
+```
+
+This will automatically:
+1. Verify / start Docker Desktop.
+2. Spin up MongoDB, Zookeeper, and Kafka containers.
+3. Start the API Gateway on port `5000`.
+4. Start the Pipeline Workers (Kafka consumers for Services A, B, C, D).
+5. Start the React Client Dashboard on port `5173`.
+6. Open your browser to `http://localhost:5173`!
 
 ---
 
-## 🚀 Getting Started
+## 🛑 One-Click Shutdown
 
-### 1. Prerequisites
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running
-- [Node.js](https://nodejs.org/) (v20 or higher recommended)
-- `git`
+Double-click **[`stop.bat`](file:///c:/programming/Project/createWeb/stop.bat)** or run `.\stop.ps1`.
+This cleanly terminates all background microservices, frontend windows, and Docker containers.
 
-### 2. Clone and Setup
+---
+
+## 📦 System Components
+
+### 1. `client/` (Frontend React Dashboard)
+- **Framework:** React 19, Vite, Tailwind CSS, Lucide Icons.
+- **Store Form:** AliExpress URL input with quick sample links, Target Language selector (עברית RTL / English LTR), and Design Style selector (Minimalist, Direct-Response, Luxury, Modern).
+- **Interactive Wait Screen:** Connected via Server-Sent Events (SSE) to `/api/projects/:id/stream` showing live progress across all 4 pipeline stages.
+- **Live Preview:** Sandboxed iframe rendering the generated store with desktop/mobile device switcher.
+- **AI Customization Co-Pilot:** Input box allowing real-time prompt adjustments ("תשנה את הכפתורים לכתום", "תוסיף עוד ביקורות").
+- **Code Export:** 1-click Download HTML and Copy React component code.
+
+### 2. `services/api-gateway/` (API Gateway)
+- **Framework:** Express, TypeScript, Mongoose, KafkaJS.
+- **Routes:**
+  - `POST /api/generate-store`: Accepts `{ productUrl, targetLanguage, designStyle }`, validates with Zod, saves to MongoDB, produces to Kafka.
+  - `GET /api/projects`: Lists recent projects.
+  - `GET /api/projects/:id`: Retrieves project details and status.
+  - `GET /api/projects/:id/stream`: Server-Sent Events (SSE) endpoint for real-time progress push.
+  - `GET /api/projects/:id/preview`: Returns rendered HTML of the store for iframe embedding.
+  - `POST /api/projects/:id/customize`: Handles prompt tweaks.
+  - `GET /api/projects/:id/export`: Exports full React and HTML code.
+  - `GET /health`: Health-check endpoint.
+
+### 3. `services/pipeline-worker/` (AI Pipeline Microservices)
+- **Service A (Scraper Service):** Extracts product title, pricing, specs, and high-res images with anti-bot resilience.
+- **Service B (AI Copywriter Service):** Generates brand name, emotional hooks, pain-vs-solution copy, and FAQs in Hebrew or English. Supports OpenAI API key via `.env` or built-in generative marketing engine.
+- **Service C (AI Image Studio Service):** Organizes and synthesizes Hero, Lifestyle, and Before/After visual comparison assets.
+- **Service D (UI Builder Service):** Implements the **Master Prompt** architecture, producing a conversion-optimized React store with countdown urgency, reviews, trust badges, and sticky mobile purchase bar.
+
+---
+
+## 🧪 Automated Verification Test Suites
+
+To verify all components independently:
+
 ```bash
-# Clone the repository (if not already local)
-cd c:/programming/Project/createWeb
-```
-
-### 3. Start the Infrastructure (Docker Compose)
-Run the following command from the project root to spin up Zookeeper, Kafka, and MongoDB:
-
-```bash
-docker compose up -d
-```
-
-To verify that the containers are healthy:
-```bash
-docker compose ps
-```
-
-Services exposed on host:
-- **Zookeeper:** `localhost:2181`
-- **Kafka Broker:** `localhost:9092`
-- **MongoDB:** `localhost:27017`
-
-### 4. Configure & Start API Gateway
-
-Navigate into the `services/api-gateway` directory:
-```bash
+# 1. Test API Gateway & PRD requirements (33 tests)
 cd services/api-gateway
-```
+npm test
 
-Copy the environment variables template (already created as `.env` by default):
-```bash
-# Verify or edit .env
-PORT=5000
-NODE_ENV=development
-MONGO_URI=mongodb://localhost:27017/dropship_store_db
-KAFKA_CLIENT_ID=api-gateway
-KAFKA_BROKERS=localhost:9092
-KAFKA_TOPIC_STORE_REQUESTS=store-generation-requests
-```
+# 2. Test End-to-End Pipeline Services A, B, C, D (20 tests)
+cd services/pipeline-worker
+npm test
 
-Install dependencies and start the development server:
-```bash
-npm install
-npm run dev
-```
-
-For production build and start:
-```bash
+# 3. Test React Client build
+cd client
 npm run build
-npm start
 ```
-
----
-
-## 📡 API Reference
-
-### Health Check
-Check Gateway and MongoDB connectivity.
-```http
-GET http://localhost:5000/health
-```
-
-**Response (`200 OK`):**
-```json
-{
-  "status": "OK",
-  "timestamp": "2026-09-25T10:00:00.000Z",
-  "services": {
-    "mongodb": "UP"
-  }
-}
-```
-
----
-
-### Request Store Generation
-Accepts a product URL, stores the initial project in MongoDB with status `PENDING`, and publishes an event to Kafka topic `store-generation-requests`.
-
-```http
-POST http://localhost:5000/api/generate-store
-Content-Type: application/json
-
-{
-  "productUrl": "https://www.aliexpress.com/item/1005006283921.html"
-}
-```
-
-**Response (`201 Created`):**
-```json
-{
-  "success": true,
-  "message": "Store generation request successfully queued",
-  "data": {
-    "projectId": "66f43...",
-    "productUrl": "https://www.aliexpress.com/item/1005006283921.html",
-    "status": "PENDING",
-    "progressStep": "STORE_REQUEST_RECEIVED",
-    "createdAt": "2026-09-25T10:00:00.000Z"
-  }
-}
-```
-
----
-
-### Get Project Status
-Retrieves current project status and pipeline details.
-
-```http
-GET http://localhost:5000/api/projects/:id
-```
-
-**Response (`200 OK`):**
-```json
-{
-  "success": true,
-  "data": {
-    "_id": "66f43...",
-    "productUrl": "https://www.aliexpress.com/item/1005006283921.html",
-    "status": "PENDING",
-    "progressStep": "STORE_REQUEST_RECEIVED",
-    "history": [
-      {
-        "status": "PENDING",
-        "message": "Store generation request received and queued",
-        "timestamp": "2026-09-25T10:00:00.000Z"
-      }
-    ],
-    "createdAt": "2026-09-25T10:00:00.000Z",
-    "updatedAt": "2026-09-25T10:00:00.000Z"
-  }
-}
-```
-
----
-
-## 🗄️ Project Schema & Lifecycle
-
-The `Project` model in MongoDB tracks the store generation lifecycle:
-
-| Status | Description |
-|---|---|
-| `PENDING` | Request received and queued to Kafka topic `store-generation-requests`. |
-| `SCRAPING` | Scraper Service is extracting product specs, description, and images. |
-| `SCRAPED` | Product data successfully extracted and persisted. |
-| `COPYWRITING` | AI Copywriter is generating brand identity, marketing angles, and FAQs. |
-| `COPY_COMPLETED` | Copywriting assets saved. |
-| `IMAGE_GENERATION` | AI Image Studio is removing backgrounds & creating lifestyle images. |
-| `IMAGES_COMPLETED` | Visual assets saved. |
-| `UI_BUILDING` | UI Builder Service is generating React AST and store code. |
-| `COMPLETED` | Store generation finished and ready for preview / export. |
-| `FAILED` | An error occurred at any stage with error details recorded in `error`. |

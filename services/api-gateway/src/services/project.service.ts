@@ -137,6 +137,43 @@ export class ProjectService {
   public async getProjectById(projectId: string): Promise<IProject | null> {
     return ProjectModel.findById(projectId).exec();
   }
+
+  public async listProjects(limit = 20): Promise<IProject[]> {
+    return ProjectModel.find().sort({ createdAt: -1 }).limit(limit).exec();
+  }
+
+  public async customizeProject(projectId: string, prompt: string): Promise<IProject | null> {
+    const project = await ProjectModel.findById(projectId);
+    if (!project) return null;
+
+    project.customizationHistory = project.customizationHistory || [];
+    project.customizationHistory.push({
+      prompt,
+      timestamp: new Date(),
+    });
+
+    project.history.push({
+      status: project.status,
+      message: `Customization prompt applied: "${prompt}"`,
+      timestamp: new Date(),
+    });
+
+    await project.save();
+
+    // Broadcast update via SSE
+    sseService.broadcast(projectId, {
+      projectId,
+      status: project.status,
+      progressStep: 'CUSTOMIZATION_APPLIED',
+      message: `שינוי עודכן: "${prompt}"`,
+      timestamp: new Date().toISOString(),
+      data: {
+        customizationHistory: project.customizationHistory,
+      },
+    });
+
+    return project;
+  }
 }
 
 export const projectService = new ProjectService();
