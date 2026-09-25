@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArrowLeft, Globe, Palette, Link2, Sparkles, Check } from 'lucide-react';
 
 interface StoreFormProps {
   onSubmit: (params: { productUrl: string; targetLanguage: string; designStyle: string }) => void;
@@ -12,9 +13,9 @@ export const StoreForm: React.FC<StoreFormProps> = ({ onSubmit, isLoading }) => 
   const [error, setError] = useState<string | null>(null);
 
   const sampleUrls = [
-    { label: 'TITANIUM SMARTWATCH [01]', url: 'https://www.aliexpress.com/item/1005006283921.html' },
-    { label: 'ANC WIRELESS EARBUDS [02]', url: 'https://www.aliexpress.com/item/1005005829104.html' },
-    { label: 'SHIATSU NECK MASSAGER [03]', url: 'https://www.aliexpress.com/item/1005007103829.html' },
+    { label: 'שעון חכם טיטניום', url: 'https://www.aliexpress.com/item/1005006283921.html' },
+    { label: 'אוזניות ANC אלחוטיות', url: 'https://www.aliexpress.com/item/1005005829104.html' },
+    { label: 'מכשיר עיסוי צוואר שיאצו', url: 'https://www.aliexpress.com/item/1005007103829.html' },
   ];
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -23,12 +24,12 @@ export const StoreForm: React.FC<StoreFormProps> = ({ onSubmit, isLoading }) => 
 
     const trimmed = productUrl.trim();
     if (!trimmed) {
-      setError('PRODUCT URL IS REQUIRED');
+      setError('אנא הזן קישור למוצר מאליאקספרס');
       return;
     }
 
     if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
-      setError('URL MUST BEGIN WITH HTTP:// OR HTTPS://');
+      setError('הקישור חייב להתחיל ב-https:// או http://');
       return;
     }
 
@@ -40,52 +41,43 @@ export const StoreForm: React.FC<StoreFormProps> = ({ onSubmit, isLoading }) => 
   };
 
   return (
-    <div className="bg-[#fefefe] border border-[#000000] p-6 sm:p-10 transition-none" style={{ borderRadius: '3px' }}>
-      
-      {/* Editorial Header Block */}
-      <div className="border-b border-[#000000] pb-6 mb-8 flex flex-col md:flex-row md:items-baseline justify-between gap-4">
-        <div>
-          <span className="text-[11px] uppercase tracking-[0.02em] font-medium text-[#666666] block mb-1">
-            COLLECTION GENERATOR [01]
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-[-0.02em] text-[#000000]">
-            SINGLE-PRODUCT STORE ENGINE
-          </h2>
-        </div>
-        <p className="text-xs uppercase tracking-[0.015em] text-[#666666] max-w-sm">
-          INPUT RAW ALIEXPRESS URL TO SYNTHESIZE FULL-BLEED EDITORIAL REACT STOREFRONT.
+    <div className="bg-[#ffffff] border border-[#d6d6d6] rounded-[24px] p-8 sm:p-12 transition-all">
+      <div className="max-w-[720px] mx-auto text-center space-y-3 mb-10">
+        <h1 className="text-[36px] sm:text-[48px] font-semibold text-[#1d1d1f] tracking-tight leading-[1.1]">
+          חנות מותג יוקרתית. בלחיצה אחת.
+        </h1>
+        <p className="text-[17px] text-[#707070] leading-[1.47] font-normal">
+          הדבק קישור מאליאקספרס, וה-AI יבנה עבורך עמוד מכירה שלם, מעוצב, ממיר ובעברית מלאה.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="max-w-[720px] mx-auto space-y-8">
         
-        {/* 1. URL Input */}
-        <div className="space-y-2">
-          <label className="text-[12px] uppercase font-bold tracking-[0.015em] text-[#000000] block">
-            ALIEXPRESS SOURCE URL
+        {/* URL Input */}
+        <div className="space-y-3">
+          <label className="text-[14px] font-medium text-[#1d1d1f] block text-right">
+            קישור מוצר מ-AliExpress
           </label>
-          <input
-            type="url"
-            value={productUrl}
-            onChange={(e) => setProductUrl(e.target.value)}
-            placeholder="https://www.aliexpress.com/item/100500...html"
-            className={`w-full bg-[#fefefe] border text-[#000000] text-sm px-4 py-3 placeholder:text-[#aeaaaa] outline-none transition-none ${
-              error ? 'border-[#9b1b01]' : 'border-[#c3c3c3] focus:border-[#000000]'
-            }`}
-            style={{ borderRadius: '3px' }}
-            disabled={isLoading}
-          />
+          <div className="relative">
+            <input
+              type="url"
+              value={productUrl}
+              onChange={(e) => setProductUrl(e.target.value)}
+              placeholder="https://he.aliexpress.com/item/..."
+              className="w-full bg-[#ffffff] border border-[#d6d6d6] focus:border-[#0071e3] focus:ring-4 focus:ring-[#0071e3]/10 rounded-[14px] py-3.5 px-4 text-[#1d1d1f] text-[15px] placeholder:text-[#858585] transition outline-none"
+              disabled={isLoading}
+            />
+          </div>
 
-          {/* Quick Selectors */}
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-            <span className="text-[11px] uppercase tracking-[0.02em] text-[#666666]">PRESETS:</span>
+          {/* Quick Examples */}
+          <div className="flex flex-wrap items-center gap-2 pt-1 text-[13px]">
+            <span className="text-[#707070]">דוגמאות מהירות:</span>
             {sampleUrls.map((s, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => setProductUrl(s.url)}
-                className="text-[11px] uppercase font-medium tracking-[0.015em] border border-[#c3c3c3] hover:border-[#000000] text-[#000000] px-2.5 py-1 bg-[#fefefe] transition-none"
-                style={{ borderRadius: '3px' }}
+                className="bg-[#f5f5f7] hover:bg-[#e2e2e5] text-[#1d1d1f] px-3 py-1 rounded-full text-[12px] transition"
                 disabled={isLoading}
               >
                 {s.label}
@@ -94,88 +86,90 @@ export const StoreForm: React.FC<StoreFormProps> = ({ onSubmit, isLoading }) => 
           </div>
 
           {error && (
-            <p className="text-[11px] uppercase font-bold tracking-[0.02em] text-[#9b1b01] mt-1">{error}</p>
+            <p className="text-[13px] font-normal text-[#d70015] mt-1.5">{error}</p>
           )}
         </div>
 
-        {/* 2. Options Grid: Language & Style */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        {/* Options Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
           
           {/* Target Language */}
           <div className="space-y-2">
-            <label className="text-[12px] uppercase font-bold tracking-[0.015em] text-[#000000] block">
-              STOREFRONT LANGUAGE
+            <label className="text-[13px] font-medium text-[#707070] block text-right">
+              שפת יעד לחנות
             </label>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setTargetLanguage('he')}
-                className={`py-3 px-4 border text-[12px] uppercase font-medium tracking-[0.015em] flex items-center justify-between transition-none ${
+                className={`flex-1 py-2.5 px-4 rounded-full text-[14px] font-normal transition flex items-center justify-center gap-1.5 ${
                   targetLanguage === 'he'
-                    ? 'border-[#000000] bg-[#000000] text-[#fefefe]'
-                    : 'border-[#c3c3c3] bg-[#fefefe] text-[#000000] hover:border-[#000000]'
+                    ? 'bg-[#1d1d1f] text-white shadow-sm'
+                    : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e2e2e5]'
                 }`}
-                style={{ borderRadius: '3px' }}
                 disabled={isLoading}
               >
+                {targetLanguage === 'he' && <Check className="w-3.5 h-3.5" />}
                 <span>עברית (RTL)</span>
-                <span>{targetLanguage === 'he' ? '●' : '○'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setTargetLanguage('en')}
-                className={`py-3 px-4 border text-[12px] uppercase font-medium tracking-[0.015em] flex items-center justify-between transition-none ${
+                className={`flex-1 py-2.5 px-4 rounded-full text-[14px] font-normal transition flex items-center justify-center gap-1.5 ${
                   targetLanguage === 'en'
-                    ? 'border-[#000000] bg-[#000000] text-[#fefefe]'
-                    : 'border-[#c3c3c3] bg-[#fefefe] text-[#000000] hover:border-[#000000]'
+                    ? 'bg-[#1d1d1f] text-white shadow-sm'
+                    : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e2e2e5]'
                 }`}
-                style={{ borderRadius: '3px' }}
                 disabled={isLoading}
               >
-                <span>ENGLISH (LTR)</span>
-                <span>{targetLanguage === 'en' ? '●' : '○'}</span>
+                {targetLanguage === 'en' && <Check className="w-3.5 h-3.5" />}
+                <span>English (LTR)</span>
               </button>
             </div>
           </div>
 
           {/* Design Style */}
           <div className="space-y-2">
-            <label className="text-[12px] uppercase font-bold tracking-[0.015em] text-[#000000] block">
-              DESIGN ARCHITECTURE
+            <label className="text-[13px] font-medium text-[#707070] block text-right">
+              סגנון עיצובי
             </label>
             <select
               value={designStyle}
               onChange={(e) => setDesignStyle(e.target.value)}
-              className="w-full bg-[#fefefe] border border-[#c3c3c3] focus:border-[#000000] text-[#000000] text-[13px] uppercase font-medium tracking-[0.015em] py-3 px-4 outline-none transition-none"
-              style={{ borderRadius: '3px' }}
+              className="w-full bg-[#f5f5f7] border border-[#d6d6d6] focus:border-[#0071e3] rounded-[14px] py-2.5 px-3 text-[#1d1d1f] text-[14px] outline-none transition"
               disabled={isLoading}
             >
-              <option value="minimalist">ACME EDITORIAL GALLERY (ARCHITECTURAL MONOCHROME)</option>
-              <option value="luxury">PREMIUM HIGH-END CERAMICS & HARDWARE</option>
-              <option value="aggressive">DIRECT-RESPONSE HIGH-CONVERSION</option>
-              <option value="modern">CONTEMPORARY INDUSTRIAL TECH</option>
+              <option value="minimalist">גלריה נקייה (Apple Minimalist)</option>
+              <option value="luxury">יוקרתי ומוזהב (Luxury Premium)</option>
+              <option value="aggressive">מכירתי וממוקד המרה (Direct-Response)</option>
+              <option value="modern">טכנולוגי מתקדם (Modern Tech)</option>
             </select>
           </div>
 
         </div>
 
-        {/* Ghost Button with Arrow */}
-        <div className="pt-4 border-t border-[#c3c3c3]">
+        {/* Apple Filled Primary Action Button */}
+        <div className="pt-4 flex justify-center">
           <button
             type="submit"
             disabled={isLoading}
-            className={`w-full py-4 px-6 text-[13px] uppercase font-bold tracking-[0.02em] border border-[#000000] flex items-center justify-center gap-2 transition-none ${
+            className={`min-w-[240px] rounded-full py-[11px] px-[21px] font-normal text-[15px] flex items-center justify-center gap-2 transition duration-200 ${
               isLoading
-                ? 'bg-[#c3c3c3] text-[#666666] border-[#c3c3c3] cursor-not-allowed'
-                : 'bg-[#000000] text-[#fefefe] hover:bg-[#fefefe] hover:text-[#000000]'
+                ? 'bg-[#e2e2e5] text-[#858585] cursor-not-allowed'
+                : 'bg-[#0071e3] hover:bg-[#0077ed] active:bg-[#0066cc] text-white'
             }`}
-            style={{ borderRadius: '3px' }}
           >
             {isLoading ? (
-              <span>PUBLISHING TASK TO KAFKA BROKER [0/4]...</span>
+              <>
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                <span>מייצר חנות ב-AI...</span>
+              </>
             ) : (
-              <span>INITIALIZE STORE SYNTHESIS →</span>
+              <>
+                <span>בנה את החנות עכשיו</span>
+                <ArrowLeft className="w-4 h-4" />
+              </>
             )}
           </button>
         </div>

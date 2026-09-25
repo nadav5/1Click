@@ -2,9 +2,9 @@
 <html lang="he" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000000'><rect width='24' height='24' rx='3' fill='%23000000'/><text x='12' y='16' font-size='12' font-weight='700' fill='%23fefefe' text-anchor='middle' font-family='sans-serif'>A</text></svg>" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230071e3'><path d='M13 10V3L4 14h7v7l9-11h-7z'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ACME STUDIO — DROPSHIP AI STORE GENERATOR</title>
+    <title>Dropship AI Studio — סטודיו ליצירת חנויות פרימיום</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -12,57 +12,74 @@
         theme: {
           extend: {
             colors: {
-              ink: '#000000',
-              gallery: '#fefefe',
-              concrete: '#e3e2e2',
-              ash: '#c3c3c3',
-              steel: '#aeaaaa',
-              pewter: '#666666',
-              terracotta: '#9b1b01',
-              mist: '#eceeee',
+              fog: '#f5f5f7',
+              pure: '#ffffff',
+              obsidian: '#1d1d1f',
+              pewter: '#707070',
+              slateText: '#505050',
+              graphite: '#474747',
+              iron: '#333333',
+              silver: '#858585',
+              paleMist: '#d6d6d6',
+              ashVeil: '#e2e2e5',
+              iris: '#0071e3',
+              sapphire: '#0066cc',
+              iceWash: '#aad0f6',
             },
             borderRadius: {
-              DEFAULT: '3px',
-              sm: '3px',
-              md: '3px',
-              lg: '3px',
-              xl: '3px',
-              '2xl': '3px',
-              '3xl': '3px',
+              pill: '980px',
             },
-          },
-        },
-      };
+            maxWidth: {
+              apple: '980px',
+            }
+          }
+        }
+      }
     </script>
-    <!-- Google Fonts: Inter & Heebo for crisp architectural typography -->
+    <!-- Apple SF Pro Substitute Fonts & Heebo for Hebrew -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
       :root {
-        --color-ink-black: #000000;
-        --color-gallery-white: #fefefe;
-        --color-concrete-canvas: #e3e2e2;
-        --color-ash-border: #c3c3c3;
-        --color-steel-mute: #aeaaaa;
-        --color-pewter-caption: #666666;
-        --color-terracotta-alert: #9b1b01;
-      }
-      * {
-        border-radius: 3px !important;
-        box-shadow: none !important;
+        --color-fog-white: #f5f5f7;
+        --color-pure-white: #ffffff;
+        --color-obsidian: #1d1d1f;
+        --color-pewter: #707070;
+        --color-iris-blue: #0071e3;
+        --color-sapphire: #0066cc;
       }
       body {
-        font-family: 'Helvetica Neue', 'Inter', 'Heebo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background-color: #e3e2e2;
-        color: #000000;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Heebo', system-ui, sans-serif;
+        background-color: #f5f5f7;
+        color: #1d1d1f;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        margin: 0;
+        padding: 0;
       }
-      .tracking-label {
-        letter-spacing: 0.02em;
+      h1, h2, h3, h4, .font-display {
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Heebo', system-ui, sans-serif;
+        letter-spacing: -0.02em;
+      }
+      /* Custom Apple Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f5f5f7;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d6d6d6;
+        border-radius: 980px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #858585;
       }
     </style>
   </head>
-  <body class="bg-[#e3e2e2] text-black antialiased min-h-screen selection:bg-black selection:text-[#fefefe]">
+  <body class="bg-[#f5f5f7] text-[#1d1d1f] min-h-screen">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

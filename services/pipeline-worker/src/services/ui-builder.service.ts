@@ -121,448 +121,323 @@ export class UIBuilderService {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${props.brandName.toUpperCase()} — ACME EDITORIAL ARCHITECTURE</title>
+  <title>${props.brandName} — ${props.tagline}</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --color-ink-black: #000000;
-      --color-gallery-white: #fefefe;
-      --color-concrete-canvas: #e3e2e2;
-      --color-ash-border: #c3c3c3;
-      --color-steel-mute: #aeaaaa;
-      --color-pewter-caption: #666666;
-      --color-terracotta-alert: #9b1b01;
-      --font-helvetica-neue: 'Helvetica Neue', 'Inter', 'Heebo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --color-fog-white: #f5f5f7;
+      --color-pure-white: #ffffff;
+      --color-obsidian: #1d1d1f;
+      --color-pewter: #707070;
+      --color-pale-mist: #d6d6d6;
+      --color-iris-blue: #0071e3;
+      --color-sapphire: #0066cc;
+      --color-ice-wash: #aad0f6;
     }
-    * {
-      box-sizing: border-box;
-      border-radius: 3px !important;
-      box-shadow: none !important;
-    }
+    * { box-sizing: border-box; }
     body {
-      font-family: var(--font-helvetica-neue);
-      background-color: #e3e2e2;
-      color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', ${props.isHebrew ? "'Heebo'" : "'Plus Jakarta Sans'"}, system-ui, sans-serif;
+      background-color: #f5f5f7;
+      color: #1d1d1f;
       margin: 0;
       padding: 0;
       -webkit-font-smoothing: antialiased;
     }
-    .wordmark {
-      font-size: clamp(48px, 9vw, 148px);
-      line-height: 1.0;
-      letter-spacing: -1.33px;
-      font-weight: 700;
-      text-transform: uppercase;
+    .headline-display {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', ${props.isHebrew ? "'Heebo'" : "'Plus Jakarta Sans'"}, system-ui, sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
     }
-    .ghost-btn {
+    svg { display: inline-block; vertical-align: middle; max-width: 100%; }
+    img { max-width: 100%; height: auto; }
+    .pill-btn {
+      border-radius: 980px;
+      padding: 11px 21px;
+      font-size: 14px;
+      font-weight: 400;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid #000000;
-      background: #fefefe;
-      color: #000000;
-      padding: 9px 18px;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.015em;
-      text-transform: uppercase;
-      cursor: pointer;
+      gap: 6px;
       text-decoration: none;
-      transition: none;
-    }
-    .ghost-btn:hover {
-      background: #000000;
-      color: #fefefe;
-    }
-    .ghost-btn-dark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #000000;
-      background: #000000;
-      color: #fefefe;
-      padding: 14px 24px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      cursor: pointer;
-      text-decoration: none;
-      transition: none;
-      width: 100%;
-    }
-    .ghost-btn-dark:hover {
-      background: #fefefe;
-      color: #000000;
-    }
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-    svg {
-      display: inline-block;
-      vertical-align: middle;
-      max-width: 100%;
     }
   </style>
 </head>
-<body class="bg-[#e3e2e2] text-[#000000] pb-24">
+<body class="bg-[#f5f5f7] text-[#1d1d1f] antialiased pb-20 selection:bg-[#0071e3] selection:text-white">
 
-  <!-- Top Announcement Bar (Achromatic Editorial) -->
-  <div class="bg-[#000000] text-[#fefefe] text-[11px] uppercase tracking-[0.02em] font-medium py-2.5 px-4 text-center border-b border-[#000000] flex items-center justify-center gap-3">
-    <span>${props.isHebrew ? 'מהדורת השקה מוגבלת: 50% הנחה + משלוח מהיר חינם' : 'LIMITED EDITION RELEASE: 50% OFF + EXPRESS TRACKED DISPATCH'}</span>
-    <span class="border border-[#fefefe] px-2 py-0.5 font-mono text-[10px]" id="countdown-timer">14:59</span>
-  </div>
-
-  <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-[#e3e2e2] border-b border-[#c3c3c3]">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-6 text-[12px] uppercase font-medium tracking-[0.015em] text-[#000000]">
-        <a href="#shop" class="hover:underline">SHOP</a>
-        <a href="#range" class="hover:underline">RANGE [04]</a>
-        <a href="#editorial" class="hover:underline hidden sm:inline">MONOGRAPH</a>
-        <a href="#faq" class="hover:underline hidden sm:inline">FAQ</a>
+  <!-- 1. Apple 44px Frosted Nav Bar -->
+  <header class="sticky top-0 z-50 h-[44px] w-full bg-white/80 backdrop-blur-xl border-b border-[#d6d6d6]/70">
+    <div class="max-w-[980px] mx-auto h-full px-4 flex items-center justify-between text-[12px] text-[#1d1d1f]">
+      <div class="flex items-center gap-2 font-semibold tracking-tight text-[14px]">
+        <span class="w-4 h-4 rounded-full bg-[#1d1d1f] text-white flex items-center justify-center text-[9px] font-bold">✦</span>
+        <span>${props.brandName}</span>
       </div>
 
-      <div class="flex items-center gap-4 text-[12px] uppercase font-medium tracking-[0.015em] text-[#000000]">
-        <span class="hidden md:inline text-[#666666]">SSL 256-BIT [VERIFIED]</span>
-        <a href="#buy" class="ghost-btn">
-          ${props.isHebrew ? 'הזמן עכשיו →' : 'ACQUIRE →'}
+      <nav class="hidden md:flex items-center gap-6 text-[#1d1d1f] font-normal">
+        <a href="#overview" class="hover:text-[#707070] transition">סקירה כללית</a>
+        <a href="#specs" class="hover:text-[#707070] transition">מפרט טכני</a>
+        <a href="#comparison" class="hover:text-[#707070] transition">השוואה</a>
+        <a href="#faqs" class="hover:text-[#707070] transition">שאלות נפוצות</a>
+      </nav>
+
+      <div>
+        <a href="#buy" class="pill-btn bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] py-1.5 px-3.5">
+          ${props.isHebrew ? 'הזמן עכשיו' : 'Order Now'}
         </a>
       </div>
     </div>
   </header>
 
-  <!-- 1. Hero Section with 148px Wordmark -->
-  <section class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 pb-16" id="shop">
-    
-    <!-- Massive 148px Headline Wordmark -->
-    <div class="border-b border-[#000000] pb-4 mb-8">
-      <div class="text-[11px] uppercase tracking-[0.02em] font-medium text-[#666666] mb-1">
-        GALLERY CATALOGUE / ${props.brandName.toUpperCase()}
-      </div>
-      <h1 class="wordmark text-[#000000] select-none">
-        ${props.brandName}
-      </h1>
-    </div>
+  <!-- 2. Global Message Ribbon -->
+  <div class="bg-white border-b border-[#d6d6d6]/60 py-2.5 px-4 text-center text-[12px] text-[#1d1d1f] font-normal">
+    <span>${props.isHebrew ? 'מבצע השקה מיוחד: 50% הנחה ומשלוח מהיר חינם עד הבית.' : 'Special Launch Offer: 50% discount and free express shipping.'}</span>
+    <span class="text-[#0066cc] font-medium mr-1.5" id="countdown-timer">14:59</span>
+    <a href="#buy" class="text-[#0066cc] hover:underline font-normal mr-1.5 inline-flex items-center gap-0.5">
+      <span>${props.isHebrew ? 'לפרטים ורכישה' : 'Shop now'}</span>
+      <span class="text-[10px]">‹</span>
+    </a>
+  </div>
 
-    <!-- Editorial 2-Column Stage -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <!-- 3. Product Hero Section (Apple Museum Gallery) -->
+  <section id="overview" class="pt-16 pb-20 px-4 text-center bg-[#f5f5f7]">
+    <div class="max-w-[980px] mx-auto space-y-4">
       
-      <!-- Left: Product Photography Canvas (Gallery White) -->
-      <div class="lg:col-span-7 space-y-3">
-        <div class="bg-[#fefefe] border border-[#000000] p-6 sm:p-10 aspect-square flex items-center justify-center relative overflow-hidden" style="border-radius: 3px;">
-          <img src="${props.heroImage}" alt="${props.brandName}" class="w-full h-full object-contain" id="main-hero-img" />
-          <div class="absolute top-4 left-4 border border-[#000000] bg-[#fefefe] text-[#000000] text-[11px] font-bold uppercase tracking-[0.02em] px-2.5 py-1">
-            EDITION [50% OFF]
-          </div>
-          <div class="absolute bottom-4 right-4 text-[11px] uppercase font-mono tracking-[0.015em] text-[#666666] bg-[#fefefe] border border-[#c3c3c3] px-2.5 py-1">
-            RATING: ${props.rating} / 5.0 [${props.reviewsCount}]
-          </div>
+      <!-- Wordmark / Tagline -->
+      <div class="text-[14px] font-semibold text-[#707070] tracking-wide">
+        ${props.tagline}
+      </div>
+
+      <!-- Main Headline: 56px SF Pro Display -->
+      <h1 class="headline-display text-[38px] sm:text-[52px] lg:text-[56px] font-semibold text-[#1d1d1f] max-w-[820px] mx-auto">
+        ${props.heroHeadline}
+      </h1>
+
+      <!-- Subhead: 21px SF Pro Display -->
+      <p class="text-[18px] sm:text-[21px] text-[#707070] font-normal max-w-[680px] mx-auto leading-[1.35]">
+        ${props.heroSubheadline}
+      </p>
+
+      <!-- Pricing Line -->
+      <div class="pt-2 flex items-center justify-center gap-2 text-[17px] text-[#1d1d1f]">
+        <span class="font-semibold text-[22px]">$${props.salePrice}</span>
+        <span class="text-[#707070] line-through text-[16px]">$${props.originalPrice}</span>
+        <span class="text-[12px] text-[#1b7a2b] bg-[#e3f9e5] px-2 py-0.5 rounded-full font-medium">
+          ${props.isHebrew ? `חיסכון של $${(props.originalPrice - props.salePrice).toFixed(2)}` : `Save $${(props.originalPrice - props.salePrice).toFixed(2)}`}
+        </span>
+      </div>
+
+      <!-- Apple Centered Button Pair -->
+      <div class="pt-4 flex items-center justify-center gap-3" id="buy">
+        <a href="#order" class="pill-btn bg-[#0071e3] hover:bg-[#0077ed] text-white">
+          ${props.ctaText}
+        </a>
+        <a href="#specs" class="pill-btn border border-[#0066cc] text-[#0066cc] hover:bg-[#0066cc]/5">
+          ${props.isHebrew ? 'מידע נוסף' : 'Learn more'}
+        </a>
+      </div>
+
+      <!-- Large Floating Product Render (No Cards, Museum Gallery Pedestal) -->
+      <div class="pt-10 max-w-[760px] mx-auto">
+        <div class="relative overflow-hidden rounded-[28px] bg-white border border-[#d6d6d6]/60 p-4 transition duration-500">
+          <img src="${props.heroImage}" alt="${props.brandName}" class="w-full h-auto object-cover rounded-[20px]" id="main-hero-img" />
         </div>
 
-        {/* Photography Thumbs Grid */}
-        <div class="grid grid-cols-3 gap-[3px] bg-[#000000] border border-[#000000]" style="border-radius: 3px;">
-          <div class="bg-[#fefefe] p-2 cursor-pointer hover:bg-[#e3e2e2] transition-none" onclick="document.getElementById('main-hero-img').src='${props.heroImage}'">
-            <img src="${props.heroImage}" class="h-20 w-full object-contain" />
-          </div>
-          <div class="bg-[#fefefe] p-2 cursor-pointer hover:bg-[#e3e2e2] transition-none" onclick="document.getElementById('main-hero-img').src='${props.lifestyleImage}'">
-            <img src="${props.lifestyleImage}" class="h-20 w-full object-contain" />
-          </div>
-          <div class="bg-[#fefefe] p-2 cursor-pointer hover:bg-[#e3e2e2] transition-none" onclick="document.getElementById('main-hero-img').src='${props.beforeAfterImage}'">
-            <img src="${props.beforeAfterImage}" class="h-20 w-full object-contain" />
-          </div>
+        <!-- Thumbnail Selector -->
+        <div class="flex items-center justify-center gap-2.5 pt-4">
+          <button onclick="document.getElementById('main-hero-img').src='${props.heroImage}'" class="w-16 h-12 rounded-[10px] overflow-hidden border border-[#0071e3] transition focus:outline-none">
+            <img src="${props.heroImage}" class="w-full h-full object-cover" />
+          </button>
+          <button onclick="document.getElementById('main-hero-img').src='${props.lifestyleImage}'" class="w-16 h-12 rounded-[10px] overflow-hidden border border-[#d6d6d6] hover:border-[#707070] transition focus:outline-none">
+            <img src="${props.lifestyleImage}" class="w-full h-full object-cover" />
+          </button>
+          <button onclick="document.getElementById('main-hero-img').src='${props.beforeAfterImage}'" class="w-16 h-12 rounded-[10px] overflow-hidden border border-[#d6d6d6] hover:border-[#707070] transition focus:outline-none">
+            <img src="${props.beforeAfterImage}" class="w-full h-full object-cover" />
+          </button>
         </div>
       </div>
 
-      <!-- Right: Editorial Order Card -->
-      <div class="lg:col-span-5 bg-[#fefefe] border border-[#000000] p-6 sm:p-8 space-y-6" style="border-radius: 3px;">
+    </div>
+  </section>
+
+  <!-- 4. Key Metrics Strip (Pure White Section Wash) -->
+  <section class="py-12 bg-white border-y border-[#d6d6d6]/60">
+    <div class="max-w-[980px] mx-auto px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
         <div>
-          <span class="text-[11px] uppercase font-bold tracking-[0.02em] text-[#666666] block mb-1">
-            ${props.tagline.toUpperCase()}
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold uppercase tracking-[-0.015em] text-[#000000] leading-tight">
-            ${props.heroHeadline}
-          </h2>
-          <p class="text-[14px] text-[#666666] leading-[1.43] mt-3">
-            ${props.heroSubheadline}
-          </p>
+          <div class="text-[34px] font-semibold text-[#1d1d1f] tracking-tight">10,000+</div>
+          <div class="text-[12px] text-[#707070] mt-1">${props.isHebrew ? 'לקוחות מרוצים ברחבי העולם' : 'Satisfied Global Customers'}</div>
         </div>
-
-        <!-- Pricing Block -->
-        <div class="border-t border-b border-[#000000] py-4 my-4 flex items-baseline justify-between">
-          <div>
-            <span class="text-[11px] uppercase font-mono text-[#aeaaaa] block">DIRECT PRICE</span>
-            <span class="text-3xl font-bold text-[#000000] tracking-[-0.02em]">$${props.salePrice}</span>
-            <span class="text-sm text-[#aeaaaa] line-through ml-2 font-mono">$${props.originalPrice}</span>
-          </div>
-          <div class="text-right">
-            <span class="text-[11px] uppercase font-bold text-[#000000] border border-[#000000] px-2 py-1 bg-[#e3e2e2]">
-              SAVE $${(props.originalPrice - props.salePrice).toFixed(2)}
-            </span>
-          </div>
+        <div>
+          <div class="text-[34px] font-semibold text-[#1d1d1f] tracking-tight">4.9 ★</div>
+          <div class="text-[12px] text-[#707070] mt-1">${props.isHebrew ? 'ציון איכות מאומת' : 'Verified Average Rating'}</div>
         </div>
+        <div>
+          <div class="text-[34px] font-semibold text-[#1d1d1f] tracking-tight">30 יום</div>
+          <div class="text-[12px] text-[#707070] mt-1">${props.isHebrew ? 'אחריות החזר כספי מלא' : 'Money-Back Guarantee'}</div>
+        </div>
+        <div>
+          <div class="text-[34px] font-semibold text-[#1d1d1f] tracking-tight">חינם</div>
+          <div class="text-[12px] text-[#707070] mt-1">${props.isHebrew ? 'משלוח מהיר עד דלת הבית' : 'Free Express Delivery'}</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Feature Points -->
-        <div class="space-y-2.5">
-          <span class="text-[11px] uppercase font-bold tracking-[0.02em] text-[#000000] block">
-            SPECIFICATION OVERVIEW
-          </span>
-          <ul class="space-y-2 border-t border-[#c3c3c3] pt-2">
-            ${props.marketingHooks
+  <!-- 5. Features Grid (Ice Wash Section Wash: #aad0f6 / soft blue) -->
+  <section id="specs" class="py-20 px-4 bg-gradient-to-b from-[#f5f5f7] to-[#ffffff]">
+    <div class="max-w-[980px] mx-auto space-y-12">
+      <div class="text-center space-y-2">
+        <h2 class="headline-display text-[32px] sm:text-[40px] font-semibold text-[#1d1d1f]">
+          ${props.isHebrew ? 'הנדסה מדויקת. ללא פשרות.' : 'Engineered for Perfection.'}
+        </h2>
+        <p class="text-[17px] text-[#707070] max-w-[600px] mx-auto">
+          ${props.isHebrew ? 'כל פרט במוצר תוכנן בקפידה כדי להעניק לך חוויית שימוש מושלמת.' : 'Every detail meticulously designed to deliver an uncompromising experience.'}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        ${props.benefits
+          .map(
+            (b: any) => `
+          <div class="bg-white border border-[#d6d6d6]/80 rounded-[20px] p-8 text-right space-y-3 transition hover:border-[#707070]/60">
+            <div class="w-10 h-10 rounded-full bg-[#f5f5f7] flex items-center justify-center text-[#1d1d1f] text-[16px] font-bold">
+              ✦
+            </div>
+            <h3 class="text-[18px] font-semibold text-[#1d1d1f]">${b.title}</h3>
+            <p class="text-[14px] text-[#707070] leading-[1.5]">${b.description}</p>
+          </div>`
+          )
+          .join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Before vs After / Comparison Section -->
+  <section id="comparison" class="py-20 px-4 bg-[#f5f5f7] border-t border-[#d6d6d6]/60">
+    <div class="max-w-[820px] mx-auto space-y-10">
+      <div class="text-center space-y-2">
+        <h2 class="headline-display text-[32px] sm:text-[40px] font-semibold text-[#1d1d1f]">
+          ${props.isHebrew ? 'השוואה: למה לבחור ב-' + props.brandName : 'Why Choose ' + props.brandName}
+        </h2>
+        <p class="text-[17px] text-[#707070]">
+          ${props.isHebrew ? 'ההבדל בין מוצרים רגילים בשוק לבין פתרון הפרימיום שלנו' : 'The clear difference between traditional products and our solution'}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Traditional Alternatives -->
+        <div class="bg-[#ffffff] border border-[#d6d6d6] rounded-[20px] p-6 sm:p-8 space-y-4">
+          <div class="text-[15px] font-semibold text-[#707070]">
+            ${props.isHebrew ? 'מוצרים רגילים בשוק' : 'Traditional Alternatives'}
+          </div>
+          <ul class="space-y-3">
+            ${props.painPoints
               .map(
-                (hook: string) => `
-              <li class="flex items-start gap-2 text-[13px] text-[#000000] leading-snug">
-                <span class="text-[#000000] font-bold">→</span>
-                <span>${hook}</span>
+                (p: string) => `
+              <li class="flex items-start gap-2.5 text-[14px] text-[#707070]">
+                <span class="text-[#d70015] font-bold text-[13px] shrink-0 mt-0.5">✕</span>
+                <span>${p}</span>
               </li>`
               )
               .join('')}
           </ul>
         </div>
 
-        <!-- Order Button -->
-        <div id="buy" class="pt-4 border-t border-[#000000] space-y-3">
-          <button class="ghost-btn-dark">
-            ${props.ctaText.toUpperCase()} →
-          </button>
-          <div class="text-[11px] uppercase font-medium tracking-[0.015em] text-[#666666] text-center">
-            ${props.guaranteeText.toUpperCase()}
+        <!-- Our Solution -->
+        <div class="bg-white border-2 border-[#0071e3] rounded-[20px] p-6 sm:p-8 space-y-4">
+          <div class="text-[15px] font-semibold text-[#0071e3] flex items-center justify-between">
+            <span>${props.brandName}</span>
+            <span class="text-[11px] bg-[#0071e3]/10 text-[#0071e3] px-2 py-0.5 rounded-full font-medium">מומלץ</span>
           </div>
+          <ul class="space-y-3">
+            ${props.solutions
+              .map(
+                (s: string) => `
+              <li class="flex items-start gap-2.5 text-[14px] text-[#1d1d1f]">
+                <span class="text-[#34c759] font-bold text-[13px] shrink-0 mt-0.5">✓</span>
+                <span>${s}</span>
+              </li>`
+              )
+              .join('')}
+          </ul>
         </div>
-
       </div>
-
     </div>
   </section>
 
-  <!-- 2. Product Range Grid (4-Column with 3px Gaps wrapped in 1px Black Border) -->
-  <section class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12" id="range">
-    <div class="border-b border-[#000000] pb-4 mb-6 flex items-baseline justify-between">
-      <h3 class="text-2xl sm:text-3xl font-bold uppercase tracking-[-0.015em] text-[#000000]">
-        PRODUCT RANGE [04]
-      </h3>
-      <span class="text-[12px] uppercase font-medium tracking-[0.015em] text-[#666666]">
-        ISOLATION ARCHIVE
-      </span>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[3px] bg-[#000000] border border-[#000000]" style="border-radius: 3px;">
-      
-      <!-- Tile 1 -->
-      <div class="bg-[#fefefe] p-6 flex flex-col justify-between aspect-[3/4]">
-        <div>
-          <span class="text-[11px] uppercase font-mono text-[#aeaaaa]">01 / PRIMARY</span>
-          <h4 class="text-[13px] font-bold uppercase text-[#000000] mt-1">${props.brandName} ORIGINAL</h4>
-          <span class="text-[12px] text-[#666666] font-mono">$${props.salePrice}</span>
-        </div>
-        <div class="py-6 flex items-center justify-center">
-          <img src="${props.heroImage}" class="max-h-48 object-contain" />
-        </div>
-        <a href="#buy" class="text-[11px] uppercase font-bold text-[#000000] tracking-[0.015em]">
-          SELECT VARIANT →
-        </a>
+  <!-- 7. Interactive FAQ Accordion -->
+  <section id="faqs" class="py-20 px-4 bg-white border-t border-[#d6d6d6]/60">
+    <div class="max-w-[720px] mx-auto space-y-8">
+      <div class="text-center space-y-2">
+        <h2 class="headline-display text-[32px] sm:text-[40px] font-semibold text-[#1d1d1f]">
+          ${props.isHebrew ? 'שאלות ותשובות' : 'Frequently Asked Questions'}
+        </h2>
+        <p class="text-[17px] text-[#707070]">
+          ${props.isHebrew ? 'כל מה שחשוב לדעת לפני ההזמנה' : 'Everything you need to know before ordering'}
+        </p>
       </div>
 
-      <!-- Tile 2 -->
-      <div class="bg-[#fefefe] p-6 flex flex-col justify-between aspect-[3/4]">
-        <div>
-          <span class="text-[11px] uppercase font-mono text-[#aeaaaa]">02 / LIFESTYLE</span>
-          <h4 class="text-[13px] font-bold uppercase text-[#000000] mt-1">${props.brandName} IN-SITU</h4>
-          <span class="text-[12px] text-[#666666] font-mono">EDITION SCENE</span>
-        </div>
-        <div class="py-6 flex items-center justify-center">
-          <img src="${props.lifestyleImage}" class="max-h-48 object-contain" />
-        </div>
-        <a href="#buy" class="text-[11px] uppercase font-bold text-[#000000] tracking-[0.015em]">
-          EXPLORE CONTEXT →
-        </a>
+      <div class="divide-y divide-[#d6d6d6] border-y border-[#d6d6d6]">
+        ${props.faqs
+          .map(
+            (faq: any, idx: number) => `
+          <div class="py-4">
+            <button class="w-full text-right flex items-center justify-between font-normal text-[17px] text-[#1d1d1f] hover:text-[#0066cc] transition py-1" onclick="toggleFaq(${idx})">
+              <span>${faq.question}</span>
+              <span class="text-[#707070] font-light text-[22px] transition-transform duration-200" id="faq-icon-${idx}">+</span>
+            </button>
+            <div class="hidden pt-2 pb-3 text-[15px] text-[#707070] leading-[1.47]" id="faq-answer-${idx}">
+              ${faq.answer}
+            </div>
+          </div>`
+          )
+          .join('')}
       </div>
-
-      <!-- Tile 3 -->
-      <div class="bg-[#fefefe] p-6 flex flex-col justify-between aspect-[3/4]">
-        <div>
-          <span class="text-[11px] uppercase font-mono text-[#aeaaaa]">03 / COMPARISON</span>
-          <h4 class="text-[13px] font-bold uppercase text-[#000000] mt-1">BEFORE / AFTER</h4>
-          <span class="text-[12px] text-[#666666] font-mono">PROVEN METRICS</span>
-        </div>
-        <div class="py-6 flex items-center justify-center">
-          <img src="${props.beforeAfterImage}" class="max-h-48 object-contain" />
-        </div>
-        <a href="#buy" class="text-[11px] uppercase font-bold text-[#000000] tracking-[0.015em]">
-          VIEW DETAILS →
-        </a>
-      </div>
-
-      <!-- Tile 4: Technical Sheet -->
-      <div class="bg-[#fefefe] p-6 flex flex-col justify-between aspect-[3/4]">
-        <div>
-          <span class="text-[11px] uppercase font-mono text-[#aeaaaa]">04 / SPECIFICATION</span>
-          <h4 class="text-[13px] font-bold uppercase text-[#000000] mt-1">MATERIAL STANDARDS</h4>
-          <span class="text-[12px] text-[#666666] font-mono">LAB CERTIFIED</span>
-        </div>
-        <div class="py-4 space-y-2 text-[11px] font-mono uppercase text-[#000000]">
-          <div class="border-b border-[#c3c3c3] pb-1 flex justify-between">
-            <span class="text-[#aeaaaa]">TOLERANCE:</span>
-            <span>0.02MM</span>
-          </div>
-          <div class="border-b border-[#c3c3c3] pb-1 flex justify-between">
-            <span class="text-[#aeaaaa]">WARRANTY:</span>
-            <span>12 MONTHS</span>
-          </div>
-          <div class="border-b border-[#c3c3c3] pb-1 flex justify-between">
-            <span class="text-[#aeaaaa]">DISPATCH:</span>
-            <span>IMMEDIATE</span>
-          </div>
-        </div>
-        <a href="#buy" class="text-[11px] uppercase font-bold text-[#000000] tracking-[0.015em]">
-          ACQUIRE EDITION →
-        </a>
-      </div>
-
     </div>
   </section>
 
-  <!-- 3. Editorial Monograph: Before & After (Direct-Response Restraint) -->
-  <section class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12" id="editorial">
-    <div class="border-b border-[#000000] pb-4 mb-8">
-      <span class="text-[11px] uppercase tracking-[0.02em] font-medium text-[#666666] block mb-1">
-        COMPARATIVE AUDIT
-      </span>
-      <h3 class="text-2xl sm:text-3xl font-bold uppercase tracking-[-0.015em] text-[#000000]">
-        CONVENTIONAL ALTERNATIVES VS ${props.brandName.toUpperCase()}
-      </h3>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-[3px] bg-[#000000] border border-[#000000]" style="border-radius: 3px;">
-      
-      <!-- Conventional -->
-      <div class="bg-[#fefefe] p-6 sm:p-10 space-y-4">
-        <div class="flex items-center justify-between border-b border-[#c3c3c3] pb-3 text-[#9b1b01]">
-          <span class="text-[13px] font-bold uppercase tracking-[0.015em]">CONVENTIONAL MARKET ALTERNATIVES</span>
-          <span class="text-[11px] font-mono border border-[#9b1b01] px-2 py-0.5">SUB-OPTIMAL</span>
-        </div>
-        <ul class="space-y-3 pt-2">
-          ${props.painPoints
-            .map(
-              (p: string) => `
-            <li class="flex items-start gap-2.5 text-[13px] text-[#666666] leading-relaxed">
-              <span class="text-[#9b1b01] font-bold shrink-0">✕</span>
-              <span>${p}</span>
-            </li>`
-            )
-            .join('')}
-        </ul>
+  <!-- 8. Guarantee & Final Call to Action -->
+  <section id="order" class="py-20 px-4 bg-[#f5f5f7] border-t border-[#d6d6d6]/60 text-center">
+    <div class="max-w-[600px] mx-auto space-y-5">
+      <div class="w-12 h-12 rounded-full bg-white border border-[#d6d6d6] flex items-center justify-center text-[#1d1d1f] mx-auto text-[18px]">
+        🛡️
       </div>
-
-      <!-- Acme Specification -->
-      <div class="bg-[#fefefe] p-6 sm:p-10 space-y-4">
-        <div class="flex items-center justify-between border-b border-[#000000] pb-3 text-[#000000]">
-          <span class="text-[13px] font-bold uppercase tracking-[0.015em]">${props.brandName.toUpperCase()} ARCHITECTURE</span>
-          <span class="text-[11px] font-mono border border-[#000000] px-2 py-0.5 bg-[#000000] text-[#fefefe]">SUPERIOR</span>
-        </div>
-        <ul class="space-y-3 pt-2">
-          ${props.solutions
-            .map(
-              (s: string) => `
-            <li class="flex items-start gap-2.5 text-[13px] text-[#000000] leading-relaxed font-medium">
-              <span class="text-[#000000] font-bold shrink-0">✓</span>
-              <span>${s}</span>
-            </li>`
-            )
-            .join('')}
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 4. Key Benefits & Feature Attributes -->
-  <section class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12">
-    <div class="border-b border-[#000000] pb-4 mb-6">
-      <h3 class="text-2xl sm:text-3xl font-bold uppercase tracking-[-0.015em] text-[#000000]">
-        TECHNICAL SPECIFICATIONS & HIGHLIGHTS
-      </h3>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      ${props.benefits
-        .map(
-          (b: any, idx: number) => `
-        <div class="bg-[#fefefe] border border-[#c3c3c3] p-6 space-y-3" style="border-radius: 3px;">
-          <div class="text-[11px] font-mono text-[#aeaaaa] border-b border-[#c3c3c3] pb-2 flex justify-between">
-            <span>ATTRIBUTE [0${idx + 1}]</span>
-            <span>VERIFIED</span>
-          </div>
-          <h4 class="text-[14px] font-bold uppercase tracking-[-0.01em] text-[#000000]">${b.title}</h4>
-          <p class="text-[13px] text-[#666666] leading-[1.43]">${b.description}</p>
-        </div>`
-        )
-        .join('')}
-    </div>
-  </section>
-
-  <!-- 5. Editorial FAQ Accordion -->
-  <section class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12" id="faq">
-    <div class="border-b border-[#000000] pb-4 mb-6 flex items-baseline justify-between">
-      <h3 class="text-2xl sm:text-3xl font-bold uppercase tracking-[-0.015em] text-[#000000]">
-        FREQUENTLY ASKED QUESTIONS [04]
-      </h3>
-      <span class="text-[12px] uppercase font-medium tracking-[0.015em] text-[#666666]">
-        CLEAR DISCLOSURES
-      </span>
-    </div>
-
-    <div class="space-y-[3px] bg-[#000000] border border-[#000000]" style="border-radius: 3px;">
-      ${props.faqs
-        .map(
-          (faq: any, idx: number) => `
-        <div class="bg-[#fefefe] overflow-hidden">
-          <button class="w-full py-4 px-6 text-left flex items-center justify-between text-[13px] font-bold uppercase tracking-[0.015em] text-[#000000] hover:bg-[#e3e2e2] transition-none" onclick="toggleFaq(${idx})">
-            <span>${faq.question}</span>
-            <span class="font-mono text-base ml-4" id="faq-icon-${idx}">+</span>
-          </button>
-          <div class="hidden px-6 pb-4 pt-1 text-[13px] text-[#666666] leading-[1.43] border-t border-[#c3c3c3]" id="faq-answer-${idx}">
-            ${faq.answer}
-          </div>
-        </div>`
-        )
-        .join('')}
-    </div>
-  </section>
-
-  <!-- 6. Guarantee Monograph -->
-  <section class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12">
-    <div class="bg-[#fefefe] border border-[#000000] p-8 sm:p-12 text-center space-y-4" style="border-radius: 3px;">
-      <span class="text-[11px] uppercase font-mono tracking-[0.02em] text-[#666666] block">
-        ACME NEW ZEALAND ARCHITECTURAL WARRANTY
-      </span>
-      <h3 class="text-2xl sm:text-3xl font-bold uppercase tracking-[-0.015em] text-[#000000]">
-        30-DAY RISK-FREE EVALUATION [100% REFUND]
-      </h3>
-      <p class="text-[14px] text-[#666666] max-w-2xl mx-auto leading-[1.43]">
+      <h2 class="headline-display text-[28px] sm:text-[36px] font-semibold text-[#1d1d1f]">
+        30 ימי ניסיון ללא סיכון
+      </h2>
+      <p class="text-[17px] text-[#707070] leading-[1.47]">
         ${props.guaranteeText}
       </p>
-      <div class="pt-4">
-        <a href="#buy" class="ghost-btn-dark inline-block max-w-md mx-auto">
-          ${props.ctaText.toUpperCase()} →
+      <div class="pt-2">
+        <a href="#buy" class="pill-btn bg-[#0071e3] hover:bg-[#0077ed] text-white text-[15px] px-8 py-3.5">
+          ${props.ctaText}
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 7. Sticky Mobile Bar -->
-  <div class="fixed bottom-0 inset-x-0 bg-[#e3e2e2] border-t border-[#000000] p-3 sm:hidden z-50 flex items-center justify-between gap-3">
+  <!-- 9. Sticky Mobile Purchase Bar -->
+  <div class="fixed bottom-0 inset-x-0 bg-white/90 backdrop-blur-xl border-t border-[#d6d6d6] p-3 sm:hidden z-50 flex items-center justify-between gap-4">
     <div>
-      <div class="text-[14px] font-bold uppercase text-[#000000] font-mono">$${props.salePrice}</div>
-      <div class="text-[10px] uppercase text-[#666666] tracking-[0.015em]">FREE DISPATCH</div>
+      <div class="text-[17px] font-semibold text-[#1d1d1f]">$${props.salePrice}</div>
+      <div class="text-[11px] text-[#1b7a2b] font-medium">${props.isHebrew ? 'משלוח מהיר חינם' : 'Free Express Shipping'}</div>
     </div>
-    <a href="#buy" class="ghost-btn text-xs py-2 px-4">
-      ACQUIRE →
+    <a href="#buy" class="pill-btn bg-[#0071e3] text-white text-[13px] py-2 px-5">
+      ${props.isHebrew ? 'הזמן עכשיו' : 'Order Now'}
     </a>
   </div>
+
+  <!-- 10. Apple Footer -->
+  <footer class="bg-[#f5f5f7] border-t border-[#d6d6d6] py-10 px-4 text-center text-[12px] text-[#707070] leading-[1.33]">
+    <div class="max-w-[980px] mx-auto space-y-2">
+      <p>© 2026 ${props.brandName}. כל הזכויות שמורות.</p>
+      <p class="text-[#858585]">רכישה מאובטחת בהצפנת SSL 256-bit • תמיכה ב-Apple Pay וכרטיסי אשראי • משלוח מבוטח עד דלת הבית.</p>
+    </div>
+  </footer>
 
   <script>
     function toggleFaq(idx) {
@@ -577,6 +452,7 @@ export class UIBuilderService {
       }
     }
 
+    // Countdown Timer logic
     var totalSeconds = 14 * 60 + 59;
     var timerEl = document.getElementById('countdown-timer');
     setInterval(function() {
@@ -584,7 +460,9 @@ export class UIBuilderService {
       totalSeconds--;
       var m = Math.floor(totalSeconds / 60);
       var s = totalSeconds % 60;
-      timerEl.innerText = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      if (timerEl) {
+        timerEl.innerText = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
     }, 1000);
   </script>
 </body>

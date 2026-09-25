@@ -1,4 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import {
+  Check,
+  Clock,
+  ExternalLink,
+  AlertCircle,
+} from 'lucide-react';
 
 interface LiveProgressProps {
   projectId: string;
@@ -7,7 +13,6 @@ interface LiveProgressProps {
 
 interface StepInfo {
   id: string;
-  code: string;
   title: string;
   service: string;
   description: string;
@@ -16,38 +21,34 @@ interface StepInfo {
 const PIPELINE_STEPS: StepInfo[] = [
   {
     id: 'SCRAPING',
-    code: '01',
-    title: 'RAW DATA & SPECIFICATION SCRAPING',
-    service: 'SERVICE A: SCRAPER',
-    description: 'EXTRACTING TECHNICAL SPECS, ATTRIBUTES, HIGH-RES SOURCE PHOTOGRAPHY',
+    title: 'שליפת נתונים מאליאקספרס',
+    service: 'Service A (Scraper)',
+    description: 'חילוץ כותרת, מפרט, מחיר ותמונות מקור',
   },
   {
     id: 'COPYWRITING',
-    code: '02',
-    title: 'EDITORIAL COPY & BRAND ESSENCE',
-    service: 'SERVICE B: COPYWRITER',
-    description: 'SYNTHESIZING ARCHITECTURAL BRAND IDENTITY, HOOKS, PAIN-BENEFIT COPY & FAQS',
+    title: 'קופירייטינג שיווקי ויצירת מותג ב-AI',
+    service: 'Service B (AI Copywriter)',
+    description: 'שם מותג, כותרות שיווקיות, תיאור פתרון ושאלות נפוצות',
   },
   {
     id: 'IMAGE_GENERATION',
-    code: '03',
-    title: 'LIFESTYLE & ISOLATION PHOTOGRAPHY',
-    service: 'SERVICE C: IMAGE STUDIO',
-    description: 'REMOVING NOISE, FOCUSING COMPOSITION ON PURE PRODUCT FORM',
+    title: 'עיבוד תמונות אווירה והסרת רקעים',
+    service: 'Service C (AI Image Studio)',
+    description: 'הפקת תמונות Lifestyle והשוואת Before & After',
   },
   {
     id: 'UI_BUILDING',
-    code: '04',
-    title: 'REACT STOREFRONT COMPILATION',
-    service: 'SERVICE D: UI BUILDER',
-    description: 'ASSEMBLING EDITORIAL HERO, SOCIAL PROOF, BEFORE/AFTER & STICKY ACTIONS',
+    title: 'הרכבת קוד חנות React ממירה',
+    service: 'Service D (UI Builder)',
+    description: 'מבנה גלריה נקי, מחיר פסיכולוגי, ביקורות וכפתור רכישה צף',
   },
 ];
 
 export const LiveProgress: React.FC<LiveProgressProps> = ({ projectId, onCompleted }) => {
   const [currentStatus, setCurrentStatus] = useState<string>('PENDING');
   const [currentStep, setCurrentStep] = useState<string>('STORE_REQUEST_RECEIVED');
-  const [liveMessage, setLiveMessage] = useState<string>('QUEUED IN KAFKA BROKER...');
+  const [liveMessage, setLiveMessage] = useState<string>('ממתין לתחילת העבודה בתור...');
   const [logHistory, setLogHistory] = useState<Array<{ text: string; time: string }>>([]);
   const [isDone, setIsDone] = useState(false);
   const [hasError, setHasError] = useState<string | null>(null);
@@ -78,7 +79,7 @@ export const LiveProgress: React.FC<LiveProgressProps> = ({ projectId, onComplet
 
         setLogHistory((prev) => [
           ...prev,
-          { text: data.message, time: new Date().toLocaleTimeString('en-US', { hour12: false }) },
+          { text: data.message, time: new Date().toLocaleTimeString('he-IL') },
         ]);
 
         if (data.status === 'COMPLETED') {
@@ -131,21 +132,22 @@ export const LiveProgress: React.FC<LiveProgressProps> = ({ projectId, onComplet
   };
 
   return (
-    <div className="bg-[#fefefe] border border-[#000000] p-6 sm:p-10 space-y-8" style={{ borderRadius: '3px' }}>
+    <div className="bg-[#ffffff] border border-[#d6d6d6] rounded-[24px] p-6 sm:p-10 space-y-6">
       
-      {/* Header Block */}
-      <div className="border-b border-[#000000] pb-6 flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+      {/* Top Status */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#f5f5f7] pb-6">
         <div>
-          <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.02em] text-[#666666] mb-1 font-mono">
-            <span>PROJECT ID [{projectId.slice(-8)}]</span>
-            <span>/</span>
-            <span>EVENT-DRIVEN STREAM</span>
+          <div className="flex items-center gap-2 text-[12px] text-[#707070]">
+            <span>פרויקט: {projectId.slice(-6)}</span>
+            <span>•</span>
+            <span>זרימת אירועים בזמן אמת</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-[-0.015em] text-[#000000]">
-            {isDone ? 'STOREFRONT READY [100%]' : 'GENERATION IN PROGRESS...'}
-          </h3>
-          <p className="text-xs uppercase font-medium text-[#666666] tracking-[0.015em] mt-1">
-            {liveMessage}
+          <h2 className="text-[26px] font-semibold text-[#1d1d1f] tracking-tight mt-1">
+            {isDone ? 'החנות מוכנה לצפייה' : 'בונה את החנות שלך...'}
+          </h2>
+          <p className="text-[14px] text-[#707070] mt-1 flex items-center gap-2">
+            {!isDone && <span className="w-2 h-2 rounded-full bg-[#0071e3] animate-ping"></span>}
+            <span>{liveMessage}</span>
           </p>
         </div>
 
@@ -154,75 +156,79 @@ export const LiveProgress: React.FC<LiveProgressProps> = ({ projectId, onComplet
             href={`/api/projects/${projectId}/preview`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2.5 border border-[#000000] bg-[#fefefe] hover:bg-[#000000] text-[#000000] hover:text-[#fefefe] text-[12px] uppercase font-bold tracking-[0.015em] transition-none flex items-center gap-2 self-start"
-            style={{ borderRadius: '3px' }}
+            className="rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-normal py-[11px] px-[21px] flex items-center gap-2 transition"
           >
-            <span>OPEN FULLSCREEN →</span>
+            <span>פתח בחלון מלא</span>
+            <ExternalLink className="w-3.5 h-3.5" />
           </a>
         )}
       </div>
 
-      {/* 4 Pipeline Steps Grid (4 Columns, 3px gutters) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[3px] bg-[#000000] border border-[#000000]" style={{ borderRadius: '3px' }}>
-        {PIPELINE_STEPS.map((step) => {
+      {/* 4 Pipeline Steps */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {PIPELINE_STEPS.map((step, idx) => {
           const state = getStepState(step.id);
 
           return (
             <div
               key={step.id}
-              className={`p-5 transition-none flex flex-col justify-between min-h-[160px] ${
+              className={`p-5 rounded-[18px] border transition-all ${
                 state === 'completed'
-                  ? 'bg-[#fefefe]'
+                  ? 'bg-[#ffffff] border-[#34c759]/40'
                   : state === 'active'
-                  ? 'bg-[#e3e2e2]'
-                  : 'bg-[#fefefe] opacity-60'
+                  ? 'bg-[#f5f5f7] border-[#0071e3]'
+                  : 'bg-[#f5f5f7]/60 border-transparent opacity-60'
               }`}
             >
-              <div>
-                <div className="flex items-center justify-between text-[11px] font-mono tracking-[0.02em] border-b border-[#c3c3c3] pb-2 mb-3">
-                  <span className="font-bold text-[#000000]">{step.code}</span>
-                  <span className="font-medium text-[#000000]">
-                    [{state.toUpperCase()}]
-                  </span>
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <span className="text-[11px] font-medium text-[#707070]">{step.service}</span>
+                  <h3 className="text-[15px] font-semibold text-[#1d1d1f]">{step.title}</h3>
+                  <p className="text-[13px] text-[#707070] leading-[1.4]">{step.description}</p>
                 </div>
-                <span className="text-[10px] uppercase font-bold tracking-[0.02em] text-[#666666] block mb-1">
-                  {step.service}
-                </span>
-                <h4 className="text-[13px] font-bold uppercase tracking-[-0.01em] text-[#000000] leading-snug">
-                  {step.title}
-                </h4>
-              </div>
 
-              <p className="text-[10px] uppercase text-[#666666] tracking-[0.015em] leading-relaxed pt-3">
-                {step.description}
-              </p>
+                <div className="shrink-0 mt-1">
+                  {state === 'completed' ? (
+                    <div className="w-6 h-6 rounded-full bg-[#34c759] text-white flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                    </div>
+                  ) : state === 'active' ? (
+                    <div className="w-6 h-6 rounded-full border-2 border-[#0071e3] border-t-transparent animate-spin"></div>
+                  ) : (
+                    <div className="w-6 h-6 rounded-full bg-[#e2e2e5] text-[#858585] flex items-center justify-center">
+                      <Clock className="w-3 h-3" />
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           );
         })}
       </div>
 
-      {/* Editorial Event Feed Log */}
-      <div className="border border-[#c3c3c3] p-4 bg-[#fefefe] font-mono text-xs space-y-2 max-h-40 overflow-y-auto" style={{ borderRadius: '3px' }}>
-        <div className="flex items-center justify-between text-[#666666] border-b border-[#c3c3c3] pb-2 text-[10px] uppercase tracking-[0.02em]">
-          <span>AUDIT EVENT JOURNAL</span>
-          <span>SSE LIVE STREAM [200 OK]</span>
+      {/* Live Log */}
+      <div className="bg-[#f5f5f7] rounded-[16px] p-4 text-[12px] text-[#505050] font-mono space-y-1.5 max-h-36 overflow-y-auto">
+        <div className="text-[11px] font-semibold text-[#707070] pb-1 border-b border-[#e2e2e5] flex items-center justify-between">
+          <span>יומן אירועים חי</span>
+          <span className="text-[10px] bg-white px-2 py-0.5 rounded-full border border-[#d6d6d6]">SSE Live</span>
         </div>
         {logHistory.length === 0 ? (
-          <p className="text-[#aeaaaa] uppercase text-[11px]">AWAITING KAFKA BROKER DISPATCH...</p>
+          <p className="text-[#858585] italic pt-1">ממתין לאירועים מהשירותים...</p>
         ) : (
           logHistory.map((item, idx) => (
-            <div key={idx} className="flex items-baseline gap-3 text-[11px]">
-              <span className="text-[#aeaaaa]">[{item.time}]</span>
-              <span className="text-[#000000]">→</span>
-              <span className="text-[#000000] font-medium">{item.text}</span>
+            <div key={idx} className="flex items-center gap-2">
+              <span className="text-[#858585]">[{item.time}]</span>
+              <span className="text-[#0071e3]">➜</span>
+              <span className="text-[#1d1d1f]">{item.text}</span>
             </div>
           ))
         )}
       </div>
 
       {hasError && (
-        <div className="border border-[#9b1b01] bg-[#fefefe] p-4 text-[#9b1b01] text-xs uppercase font-bold tracking-[0.02em]" style={{ borderRadius: '3px' }}>
-          ERROR DETECTED: {hasError}
+        <div className="p-4 rounded-[14px] bg-[#fff2f2] border border-[#ff3b30]/30 text-[#d70015] text-[13px] flex items-center gap-2.5">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>אירעה שגיאה: {hasError}</span>
         </div>
       )}
 

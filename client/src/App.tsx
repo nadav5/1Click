@@ -29,11 +29,11 @@ export default function App() {
       if (data.success && data.data?.projectId) {
         setActiveProjectId(data.data.projectId);
       } else {
-        alert(data.error || 'ERROR INITIATING PIPELINE');
+        alert(data.error || 'שגיאה בשליחת הבקשה');
       }
     } catch (err) {
       console.error('Failed to submit store generation:', err);
-      alert('COMMUNICATION ERROR WITH SERVER');
+      alert('שגיאה בתקשורת עם השרת');
     } finally {
       setIsSubmitting(false);
     }
@@ -44,12 +44,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#e3e2e2] text-[#000000] flex flex-col font-sans selection:bg-[#000000] selection:text-[#fefefe]">
+    <div className="min-h-screen bg-[#f5f5f7] text-[#1d1d1f] flex flex-col font-sans antialiased">
       <Header />
 
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 py-10 space-y-12">
+      <main className="flex-1 max-w-[980px] w-full mx-auto px-4 sm:px-6 py-10 space-y-10">
         
-        {/* Main Store Synthesis Form */}
+        {/* Main Store Form */}
         <StoreForm onSubmit={handleStartGeneration} isLoading={isSubmitting} />
 
         {/* Live Interactive Progress Screen */}
@@ -65,7 +65,7 @@ export default function App() {
           <StorePreview projectId={activeProjectId} />
         )}
 
-        {/* Project Archive Catalog */}
+        {/* Recent Generated Stores */}
         <ProjectHistory
           onSelectProject={(id) => {
             setActiveProjectId(id);
@@ -76,10 +76,11 @@ export default function App() {
 
       </main>
 
-      <footer className="border-t border-[#c3c3c3] bg-[#e3e2e2] py-8 text-center text-[11px] uppercase tracking-[0.02em] text-[#666666]">
-        <div className="max-w-[1440px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span>ACME STUDIO NEW ZEALAND — EDITORIAL CERAMICS ARCHITECTURE</span>
-          <span>SYSTEM RUNNING ON KAFKA, MONGODB & REACT</span>
+      {/* Apple-style Footer */}
+      <footer className="border-t border-[#d6d6d6] bg-[#f5f5f7] py-8 text-center text-[12px] text-[#707070] leading-[1.33]">
+        <div className="max-w-[980px] mx-auto px-4 space-y-2">
+          <p>Dropship AI Studio © 2026. כל הזכויות שמורות. מעוצב בהשראת תפיסת הגלריה הטהורה של Apple.</p>
+          <p className="text-[#858585]">מופעל על גבי ארכיטקטורת Event-Driven Microservices עם Kafka, MongoDB ו-React.</p>
         </div>
       </footer>
     </div>

@@ -1,34 +1,35 @@
 import React from 'react';
+import { Layers } from 'lucide-react';
 
 export const Header: React.FC = () => {
   return (
-    <header className="border-b border-[#c3c3c3] bg-[#e3e2e2] sticky top-0 z-30">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 h-[44px] w-full bg-white/80 backdrop-blur-md border-b border-[#d6d6d6]/80 transition-all">
+      <div className="max-w-[980px] mx-auto h-full px-4 flex items-center justify-between">
         
-        {/* Brand Wordmark & Tag */}
-        <div className="flex items-center gap-4">
-          <span className="text-xl sm:text-2xl font-bold uppercase tracking-[-0.02em] text-[#000000]">
-            ACME STUDIO
+        {/* Brand Logo & Name */}
+        <div className="flex items-center gap-2.5">
+          <div className="w-5 h-5 rounded-md bg-[#1d1d1f] flex items-center justify-center text-white text-[10px] font-bold">
+            ✦
+          </div>
+          <span className="font-semibold text-[14px] tracking-tight text-[#1d1d1f]">
+            Dropship AI Studio
           </span>
-          <span className="text-[11px] uppercase font-medium tracking-[0.02em] px-2 py-0.5 border border-[#000000] text-[#000000] bg-[#fefefe]">
-            AI E-COMMERCE ENGINE [V2.0]
+          <span className="text-[11px] text-[#707070] font-normal hidden sm:inline">
+            — סטודיו לעיצוב חנויות
           </span>
         </div>
 
-        {/* Status Clusters */}
-        <div className="flex items-center gap-3 sm:gap-6 text-[12px] uppercase font-medium tracking-[0.015em] text-[#000000]">
-          <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 bg-[#000000]"></span>
-            <span>KAFKA PIPELINE [ACTIVE]</span>
+        {/* Status Indicators */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f5f7] border border-[#d6d6d6] text-[12px] font-normal text-[#1d1d1f]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#34c759]"></span>
+            <span>תשתית פעילה</span>
           </div>
 
-          <div className="hidden md:flex items-center gap-1.5 text-[#666666]">
-            <span>SERVICES [04]</span>
+          <div className="hidden md:flex items-center gap-1.5 text-[12px] text-[#707070]">
+            <Layers className="w-3.5 h-3.5 text-[#707070]" />
+            <span>4 שירותי מיקרו ב-Kafka</span>
           </div>
-
-          <div className="hidden sm:block border-r border-[#c3c3c3] h-4"></div>
-
-          <span className="hidden sm:inline text-[#666666]">GALLERY EDITION</span>
         </div>
 
       </div>
