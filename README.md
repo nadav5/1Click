@@ -1,2 +1,3 @@
 # Jarvis — personal AI agent
-Spec: [docs/SPEC.md](docs/SPEC.md). Work in progress (replaced the old 1Click project).
+
+Work in progress. Spec: [docs/SPEC.md](docs/SPEC.md) · Decisions: [docs/DECISIONS.md](docs/DECISIONS.md)
