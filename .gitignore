@@ -2,5 +2,6 @@ node_modules
 .env
 data/
 *.sqlite
+*.sqlite-*
 auth_info*/
 dist
